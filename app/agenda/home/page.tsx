@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 
 type Appointment = {
@@ -14,9 +14,6 @@ type Appointment = {
   priceCents: number
 }
 
-const START_HOUR = 8
-const END_HOUR = 20
-const SLOT_MINUTES = 15
 
 const DEMO: Appointment[] = [
   { id: '1', start: '09:00', end: '10:15', staff: 'Angelo', service: 'Taglio e piega', client: 'Luca Bianchi', status: 'confermato', priceCents: 5000 },
@@ -28,7 +25,7 @@ export default function AgendaHomePage() {
 
   const stats = useMemo(() => {
     const totalApps = DEMO.filter(a => a.status !== 'annullato').length
-    const totalEarnings = DEMO.filter(a => a.status !== 'annullato').reduce((s, a) => s + a.priceCents, 0)
+    const totalEarnings = DEMO.filter(a => a.status === 'confermato' || a.status === 'completato').reduce((s, a) => s + a.priceCents, 0)
     const pending = DEMO.filter(a => a.status === 'richiesto').length
     return { totalApps, totalEarnings, pending }
   }, [])
@@ -50,7 +47,7 @@ export default function AgendaHomePage() {
           <div className='bg-slate-800 rounded-xl p-6 border border-slate-700'>
             <p className='text-sm text-slate-400 mb-1'>Fatturato oggi</p>
             <p className='text-3xl font-semibold text-emerald-400'>{new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(stats.totalEarnings / 100)}</p>
-            <p className='text-xs text-slate-500 mt-1'>Solo appuntamenti confermati</p>
+            <p className='text-xs text-slate-500 mt-1'>Confermati e completati</p>
           </div>
           <div className='bg-slate-800 rounded-xl p-6 border border-slate-700'>
             <p className='text-sm text-slate-400 mb-1'>Operatore</p>

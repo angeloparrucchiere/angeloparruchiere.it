@@ -8,11 +8,15 @@ Aiutare il salone a gestire l'agenda e le prenotazioni dei clienti.
 
 ## Anteprima frontend gia disponibile
 
-Pagina locale: http://localhost:3000/agenda
+Pagina locale: http://localhost:3000/agenda (porta a /agenda/home)
 
 Implementata con dati dimostrativi, pronta per essere cablata al backend:
-- File pagina: app/agenda/page.tsx
-- Componente: components/agenda/agenda-interna.tsx
+- Dashboard: app/agenda/home/page.tsx
+- Calendario: app/agenda/calendario/page.tsx, componente components/agenda/agenda-calendario.tsx
+- Componente agenda-interna.tsx: versione precedente, al momento non usata da nessuna pagina
+
+ATTENZIONE: /agenda non è ancora protetta da login (è solo esclusa dai motori
+di ricerca). Va protetta con l'accesso staff PRIMA di collegarla ai dati veri.
 
 Funzioni presenti nell'anteprima:
 - Vista iniziale di oggi, con menu per settimana e mese (collegati per ora).

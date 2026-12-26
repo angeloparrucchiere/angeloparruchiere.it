@@ -47,3 +47,9 @@ lerna-debug.log*
 
 # Logs
 logs*.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Supabase CLI (file locali del collegamento)
+supabase/.temp/

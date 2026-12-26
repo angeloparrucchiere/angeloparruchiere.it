@@ -28,20 +28,12 @@ function isNonLocalePath(pathname: string) {
  * della sessione Supabase a ogni navigazione.
  */
 export async function proxy(request: NextRequest) {
-  const pathname = request.nextUrl.pathname
+  const isLocalePath = !isNonLocalePath(request.nextUrl.pathname)
 
-  if (!isNonLocalePath(pathname)) {
-    const i18nResponse = i18nMiddleware(request)
-    if (
-      i18nResponse.status === 307 ||
-      i18nResponse.status === 308 ||
-      i18nResponse.headers.get('location')
-    ) {
-      return i18nResponse
-    }
-  }
-
-  let response = NextResponse.next({ request })
+  // La risposta di next-intl va conservata: porta l'header con la lingua
+  // che le pagine leggono (html lang, testi).
+  let response = isLocalePath ? i18nMiddleware(request) : NextResponse.next({ request })
+  if (response.headers.get('location')) return response
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -56,7 +48,7 @@ export async function proxy(request: NextRequest) {
         for (const { name, value } of cookiesToSet) {
           request.cookies.set(name, value)
         }
-        response = NextResponse.next({ request })
+        if (!isLocalePath) response = NextResponse.next({ request })
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options)
         }
