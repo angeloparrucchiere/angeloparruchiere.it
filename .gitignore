@@ -53,3 +53,6 @@ logs*.log
 
 # Supabase CLI (file locali del collegamento)
 supabase/.temp/
+
+# Prove locali di librerie frontend (non fanno parte del sito)
+prove-frontend/
