@@ -1,8 +1,12 @@
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { HOME, SALON, WORKSHOP_INFO } from '@/lib/site'
 import { LaunchForm } from '@/components/sito/launch-form'
 
 export default function HomePage() {
+  const t = useTranslations('home')
+  const common = useTranslations('common')
+  const footer = useTranslations('footer')
   return (
     <>
       <section className='relative overflow-hidden bg-ink text-paper'>
@@ -15,13 +19,13 @@ export default function HomePage() {
             <p className='max-w-lg text-base leading-relaxed text-paper/70'>{HOME.hero.subtitle}</p>
             <div className='flex flex-wrap gap-3'>
               <Link href='/prenota' className='btn-primary !bg-gold-soft !text-ink hover:!bg-white'>
-                Prenota online
+                {common('book')}
               </Link>
               <Link
                 href='/servizi'
                 className='btn-secondary border-paper/40 !text-paper hover:!bg-paper hover:!text-ink'
               >
-                Scopri i servizi
+                {common('discover')}
               </Link>
             </div>
           </div>

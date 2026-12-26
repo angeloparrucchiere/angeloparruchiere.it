@@ -1,11 +1,46 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import createMiddleware from 'next-intl/middleware'
+import { routing } from './next-intl.config'
+
+const i18nMiddleware = createMiddleware(routing)
+
+// Route fuori dal prefisso locale: non devono ricevere il redirect i18n.
+const NON_LOCALE_PREFIXES = [
+  '/accedi',
+  '/registrati',
+  '/password-dimenticata',
+  '/area-clienti',
+  '/agenda',
+  '/staff',
+  '/reset-password',
+  '/api',
+]
+
+function isNonLocalePath(pathname: string) {
+  return NON_LOCALE_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p + '/')
+  )
+}
 
 /**
- * Refresh della sessione Supabase a ogni navigazione (Next 16: proxy.ts).
- * Senza questo i cookie di accesso scadono e l'utente risulta sloggato.
+ * Proxy (Next 16): unisce il redirect i18n (next-intl v4) e il refresh
+ * della sessione Supabase a ogni navigazione.
  */
 export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname
+
+  if (!isNonLocalePath(pathname)) {
+    const i18nResponse = i18nMiddleware(request)
+    if (
+      i18nResponse.status === 307 ||
+      i18nResponse.status === 308 ||
+      i18nResponse.headers.get('location')
+    ) {
+      return i18nResponse
+    }
+  }
+
   let response = NextResponse.next({ request })
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -34,7 +69,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?)$).*)',
-  ],
+  matcher: ['/((?!api|_next|.*\\..*).*)'],
 }

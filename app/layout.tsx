@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Inter } from 'next/font/google'
 import './globals.css'
 import { SITE_URL } from '@/lib/site'
+import { getLocale } from 'next-intl/server'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const cormorant = Cormorant_Garamond({
@@ -37,9 +38,15 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+type Props = {
+  children: React.ReactNode
+}
+
+export default async function RootLayout({ children }: Props) {
+  const locale = await getLocale()
+
   return (
-    <html lang='it' className={`${inter.variable} ${cormorant.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${cormorant.variable}`}>
       <body className='font-sans'>{children}</body>
     </html>
   )
