@@ -182,6 +182,8 @@ Aggiorna questa lista man mano. Fase 1: costruzione. Fase 2: manutenzione.
 - [x] Magazzino nel gestionale: prodotti, movimenti, scorte basse, consumo per servizio
   (migrazione 20261227120000_magazzino.sql). Vedi docs/area-privata.md
 - [ ] Schermata per impostare il consumo di prodotti per ogni servizio
+- [x] Anteprima del gestionale senza login con dati finti: /area-privata/prova
+- [ ] Registrazione veloce nella web app con Google e magic link: docs/piano-registrazione.md
 
 ### Fase 2 - Manutenzione
 

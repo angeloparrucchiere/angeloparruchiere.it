@@ -9,13 +9,15 @@ Ultimo aggiornamento: 2026-12-27.
   1. Sito pubblico = web app clienti (/it): home, servizi, prenota, appuntamenti, account, più
      apertura, contatti, privacy, cookie. Dati ancora di prova, salvati nel telefono.
   2. Gestionale del titolare (/area-privata): oggi, calendario, prenotazioni, magazzino.
+     Anteprima senza login con dati finti: /area-privata/prova.
 - I vecchi indirizzi (/anteprima, /accedi, /area-clienti, /agenda, /staff) rimandano ai nuovi.
 - Logo "Sigillo" in tutto il sito, favicon e copertina social (brand/).
 
 ## Codice pronto ma non ancora acceso
 
-- Database Supabase: schema, RLS, seed, magazzino e 20 API pronti. Il progetto Supabase è in pausa e le
-  chiavi anon e service_role non sono ancora in .env.local né su Vercel.
+- Database Supabase: schema, RLS, seed, magazzino e 20 API pronti. Progetto Supabase riattivato il
+  2026-12-27 (ACTIVE_HEALTHY); mancano le chiavi anon e service_role in .env.local e su Vercel, e
+  le migrazioni non sono ancora applicate.
 - Email Resend: modelli e coda pronti, manca la chiave e il dominio verificato.
 - Keep-alive Supabase: workflow e Edge Function pronti, mancano i segreti su GitHub.
 - Dominio angeloparruchiere.it: comprato su Netsons, non ancora collegato a Vercel.
@@ -42,6 +44,10 @@ nostra con RLS e collegato a services: prodotti da vendita e da uso interno, mov
 scarico, consumo per servizio scalato quando l'appuntamento è completato. Scartati: invva (Material
 UI, schema non pubblicato), StockLite e stockpilot (nessun file LICENSE), salonflow (repository
 vuoto), InvenTree (MIT ma backend Django separato).
+
+## Piano deciso: registrazione veloce
+
+Google e magic link nella web app: piano completo in docs/piano-registrazione.md.
 
 ## Prossimi passi
 

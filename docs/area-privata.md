@@ -43,6 +43,11 @@ Lingua: i testi della web app sono in italiano anche su /en (da tradurre in mess
 | /area-privata/salone/prenotazioni | elenco per giorno | salone/prenotazioni |
 | /area-privata/salone/magazzino | prodotti, scorte basse, carico/venduto/usato/rettifica, nuovo prodotto | salone/magazzino |
 
+Anteprima senza login: `/area-privata/prova` (con /calendario, /prenotazioni, /magazzino) mostra
+lo stesso gestionale con dati finti (lib/gestionale-demo.ts): nessun dato del database, le
+modifiche non si salvano (components/agenda/gestionale-context.tsx). Le pagine usano le stesse
+viste del gestionale vero (oggi-view, prenotazioni-view, magazzino-page).
+
 Sicurezza: `requireStaffPage()` (lib/auth.ts) nel layout del salone; API staff con
 `requireStaffSession` (lib/staff-session.ts), ruolo letto sempre da `profiles`. Tutto noindex,
 fuori dal redirect lingua (proxy.ts) e fuori dalla sitemap.

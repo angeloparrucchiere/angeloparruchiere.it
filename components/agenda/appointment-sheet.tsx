@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { STATUS_COLOR, STATUS_TEXT, dayText, euro, timeRange, type AgendaRow } from '@/lib/agenda-format'
+import { DEMO_NOTICE, useGestionale } from '@/components/agenda/gestionale-context'
 
 export { dayText, euro, timeRange, type AgendaRow }
 
@@ -18,10 +19,15 @@ type Action = 'conferma' | 'completa' | 'annulla' | 'rifiuta'
 /** Chiama le API staff e ricarica i dati della pagina. */
 export function useAppointmentAction() {
   const router = useRouter()
+  const { demo } = useGestionale()
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState('')
 
   async function run(id: string, action: Action): Promise<boolean> {
+    if (demo) {
+      setError(DEMO_NOTICE)
+      return false
+    }
     setBusy(`${id}:${action}`)
     setError('')
     try {

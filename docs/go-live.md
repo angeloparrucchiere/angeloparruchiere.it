@@ -7,7 +7,7 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 
 ## A. Accendere il database (serve per l'area privata)
 
-1. [ ] Riattivare il progetto Supabase, che è in pausa (stato INACTIVE):
+1. [x] Riattivare il progetto Supabase (fatto il 2026-12-27), che è in pausa (stato INACTIVE):
    https://supabase.com/dashboard/project/wxgdslvgezqbfydotuff, poi "Resume/Restore project".
    Si può fare anche dal telefono. Un progetto Free in pausa resta ripristinabile per 90 giorni
    (https://supabase.com/changelog/27497-paused-free-plan-projects-are-restorable-for-90-days).
@@ -49,6 +49,8 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 13. [ ] Aggiornare `NEXT_PUBLIC_SITE_URL` con il dominio vero.
 
 ## E. Prodotto clienti
+
+- [ ] Registrazione veloce con Google e magic link: docs/piano-registrazione.md
 
 14. [ ] Collegare la web app (sito pubblico) alle API vere: account, prenota, appuntamenti.
     Togliere il banner "Anteprima con dati di prova". Tradurre i testi della web app in inglese.

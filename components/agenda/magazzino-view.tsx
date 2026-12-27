@@ -5,6 +5,7 @@ import type { FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { KIND_TEXT, MOVEMENT_TEXT, isLowStock, quantityText, type MovementKind, type Product } from '@/lib/magazzino'
 import { euro } from '@/lib/agenda-format'
+import { DEMO_NOTICE, useGestionale } from '@/components/agenda/gestionale-context'
 
 type Filter = 'tutti' | 'riordino' | 'salone' | 'vendita'
 type Sheet = { type: 'movimento'; product: Product; kind: MovementKind } | { type: 'prodotto'; product: Product | null } | null
@@ -145,9 +146,11 @@ const labelClass = 'block text-[0.65rem] uppercase tracking-[0.14em] text-paper/
 
 function useSubmit(onClose: () => void) {
   const router = useRouter()
+  const { demo } = useGestionale()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   async function run(body: Record<string, unknown>) {
+    if (demo) return setError(DEMO_NOTICE)
     setBusy(true)
     setError('')
     const message = await save(body)

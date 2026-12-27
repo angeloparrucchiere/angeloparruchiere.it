@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useMemo, useState } from 'react'
 import { AppointmentSheet } from '@/components/agenda/appointment-sheet'
 import { STATUS_COLOR, type AgendaRow } from '@/lib/agenda-format'
+import { useGestionale } from '@/components/agenda/gestionale-context'
 
 const plugins = [TimeGrid, DayGrid, List, Interaction]
 const HIDDEN = new Set(['annullato', 'rifiutato'])
@@ -15,6 +16,7 @@ type DropInfo = { event: { id: string | number; start: Date; end: Date }; revert
 
 export function AgendaCalendario({ rows }: { rows: AgendaRow[] }) {
   const router = useRouter()
+  const { demo } = useGestionale()
   const [showCancelled, setShowCancelled] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -38,6 +40,10 @@ export function AgendaCalendario({ rows }: { rows: AgendaRow[] }) {
 
   async function move(info: DropInfo) {
     setMessage('')
+    if (demo) {
+      setMessage('Anteprima con dati finti: lo spostamento si vede ma non si salva.')
+      return
+    }
     try {
       const response = await fetch('/api/staff/sposta', {
         method: 'POST',
