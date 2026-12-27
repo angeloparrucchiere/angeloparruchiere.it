@@ -6,17 +6,18 @@ import { baseUrl, withQuery } from '@/lib/urls'
 export async function GET(request: Request) {
   const url = new URL(request.url)
   const code = url.searchParams.get('code')
-  const next = url.searchParams.get('next') ?? '/reset-password'
-  const target = next === '/reset-password' ? '/reset-password' : '/area-clienti'
+  const next = url.searchParams.get('next') ?? '/area-privata/reset-password'
+  // Accetta anche il vecchio indirizzo, presente nelle email gia inviate.
+  const target = next.endsWith('/reset-password') ? '/area-privata/reset-password' : '/area-privata/cliente'
 
   if (!code) {
-    return NextResponse.redirect(baseUrl(request) + withQuery('/accedi', { errore: 'Link non valido o scaduto.' }))
+    return NextResponse.redirect(baseUrl(request) + withQuery('/area-privata', { errore: 'Link non valido o scaduto.' }))
   }
 
   const supabase = await createAuthClient()
   const { error } = await supabase.auth.exchangeCodeForSession(code)
   if (error) {
-    return NextResponse.redirect(baseUrl(request) + withQuery('/accedi', { errore: 'Link non valido o scaduto. Chiedine uno nuovo.' }))
+    return NextResponse.redirect(baseUrl(request) + withQuery('/area-privata', { errore: 'Link non valido o scaduto. Chiedine uno nuovo.' }))
   }
 
   return NextResponse.redirect(baseUrl(request) + target)

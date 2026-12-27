@@ -4,9 +4,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const TABS = [
-  { href: '/agenda/home', label: 'Oggi' },
-  { href: '/agenda/calendario', label: 'Calendario' },
-  { href: '/staff/prenotazioni', label: 'Elenco' },
+  { href: '/area-privata/salone', label: 'Oggi' },
+  { href: '/area-privata/salone/calendario', label: 'Calendario' },
+  { href: '/area-privata/salone/prenotazioni', label: 'Elenco' },
 ]
 
 export function AgendaFrame({ name, children }: { name: string; children: React.ReactNode }) {
@@ -16,7 +16,7 @@ export function AgendaFrame({ name, children }: { name: string; children: React.
     <div className='min-h-screen bg-ink text-paper'>
       <header className='sticky top-0 z-40 border-b border-paper/10 bg-ink/95 backdrop-blur'>
         <div className='mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4'>
-          <Link href='/agenda/home' className='inline-flex shrink-0' aria-label='Agenda, oggi'>
+          <Link href='/area-privata/salone' className='inline-flex shrink-0' aria-label='Agenda, oggi'>
             {/* eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale del marchio */}
             <img src='/brand/orizzontale-negativo.svg' alt='Angelo Parrucchiere' width={130} height={33} className='h-7 w-auto' />
           </Link>

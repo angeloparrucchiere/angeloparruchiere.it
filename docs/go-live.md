@@ -17,10 +17,10 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 3. [ ] Applicare lo schema: `supabase db push` (migrazione in supabase/migrations), poi il seed
    (supabase/seed/seed.sql). Il seed ha ancora due parrucchieri di prova (Dario, Giulia): ridurlo
    al solo titolare.
-4. [ ] Registrarsi su /registrati e diventare admin con SQL nel pannello Supabase:
+4. [ ] Registrarsi su /area-privata/registrati e diventare admin con SQL nel pannello Supabase:
    `update public.profiles set role = 'admin' where id = (select id from auth.users where email = '<tua email>');`
    Poi collegare il profilo alla riga staff: `update public.staff set profile_id = <id profilo> where ...`.
-5. [ ] Accedere da /accedi: lo staff finisce da solo su /agenda/home.
+5. [ ] Accedere da /area-privata: lo staff finisce da solo su /area-privata/salone.
 
 ## B. Tenere sveglio Supabase Free
 
@@ -35,8 +35,10 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 9. [ ] Supabase Auth > SMTP: host `smtp.resend.com`, porta 465, utente `resend`, password = chiave
    Resend. Senza SMTP proprio Supabase manda solo 2 email l'ora e solo al team
    (https://supabase.com/docs/guides/deployment/going-into-prod).
-10. [ ] Supabase Auth > URL Configuration: Site URL e Redirect URL con il dominio vero
-    (`https://angeloparruchiere.it/api/auth/callback`).
+10. [ ] Supabase Auth > URL Configuration: Site URL `https://angeloparruchiere.it` e tra i Redirect
+    URL `https://angeloparruchiere.it/api/auth/callback` (anche con `?next=/area-privata/cliente` e
+    `?next=/area-privata/reset-password`) e l'indirizzo di prova
+    `https://angeloparruchiereit.vercel.app/api/auth/callback`.
 
 ## D. Dominio e legale
 
@@ -47,7 +49,8 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 
 ## E. Prodotto clienti
 
-14. [ ] Collegare /anteprima alle API vere e sostituire /prenota e /area-clienti.
+14. [ ] Collegare /anteprima alle API vere e sostituire /prenota e /area-privata/cliente; poi
+    cancellare /anteprima.
 15. [ ] Prenotazione inserita dal salone per un cliente al telefono: oggi `appointments.customer_id`
     è obbligatorio, quindi serve un cliente "senza account". Da progettare.
 16. [ ] Prova completa dal telefono con dati di test: registrazione, prenotazione, conferma, email.

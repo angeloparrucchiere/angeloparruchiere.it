@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default async function PrenotazioniPage() {
   const session = await getSessionUser().catch(() => null)
-  if (!session) redirect('/accedi?next=/area-clienti/prenotazioni')
+  if (!session) redirect('/area-privata?next=/area-privata/cliente/prenotazioni')
 
   const appointments = await getMyAppointments(session.id).catch(() => [])
   const active = appointments
@@ -28,7 +28,7 @@ export default async function PrenotazioniPage() {
           <p className='eyebrow'>Area clienti</p>
           <h1 className='text-4xl'>I miei appuntamenti.</h1>
         </div>
-        <Link href='/area-clienti/prenota' className='btn-primary w-fit'>Nuovo appuntamento</Link>
+        <Link href='/area-privata/cliente/prenota' className='btn-primary w-fit'>Nuovo appuntamento</Link>
       </div>
 
       <section className='mt-10 space-y-4'>

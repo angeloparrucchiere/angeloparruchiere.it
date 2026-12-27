@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { SALON } from '@/lib/site'
 import { Logo } from '@/components/sito/logo'
 
-export function SiteFooter() {
+export function SiteFooter({ privateLabel = 'Area privata' }: { privateLabel?: string }) {
   return (
     <footer className='mt-24 border-t border-line bg-paper'>
       <div className='container-site grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]'>
@@ -32,7 +32,7 @@ export function SiteFooter() {
             <li><a href={`mailto:${SALON.email}`} className='hover:text-gold'>{SALON.email}</a></li>
             <li><Link href='/privacy' className='hover:text-gold'>Privacy policy</Link></li>
             <li><Link href='/cookie' className='hover:text-gold'>Cookie policy</Link></li>
-            <li><Link href='/accedi?next=/agenda' className='hover:text-gold'>Area riservata</Link></li>
+            <li><Link href='/area-privata' className='hover:text-gold'>{privateLabel}</Link></li>
           </ul>
         </div>
       </div>

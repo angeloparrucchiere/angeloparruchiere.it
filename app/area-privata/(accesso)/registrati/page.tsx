@@ -36,7 +36,7 @@ export default async function RegistratiPage({ searchParams }: { searchParams: S
           )}
           <RegisterForm serviceId={params.servizio} />
           <p className='mt-5 text-center text-sm text-muted'>
-            Hai gia un account? <Link href='/accedi' className='font-medium text-ink underline hover:text-gold'>Accedi</Link>
+            Hai gia un account? <Link href='/area-privata' className='font-medium text-ink underline hover:text-gold'>Accedi</Link>
           </p>
         </div>
       </div>

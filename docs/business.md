@@ -54,7 +54,7 @@ e mantenere gratis, senza servizi a pagamento obbligatori.
 |---|---|---|---|
 | Agenda area privata | **Event Calendar** (vkurko/calendar, @event-calendar/react 5) | MIT | Provato con le funzioni del salone: crea, sposta, allunga, conferma, annulla, avviso sovrapposizioni. |
 | Pannello area privata | **next-shadcn-admin-dashboard** (arhamkhnz) | MIT | Next.js 16 come il sito. Il suo calendario va sostituito con Event Calendar. |
-| Pagina Prenota (ospite) | **someday** (rbbydotdev/someday) | MIT | Percorso servizio → giorno → ora → dati → conferma. Il suo backend Google va sostituito con le API Supabase del sito. Registrazione e login restano /registrati e /accedi. |
+| Pagina Prenota (ospite) | **someday** (rbbydotdev/someday) | MIT | Percorso servizio → giorno → ora → dati → conferma. Il suo backend Google va sostituito con le API Supabase del sito. Registrazione e login: /area-privata/registrati e /area-privata. |
 | Riferimento grafico clienti | **openfront-salon** e **openfront-barbershop** (openshiporg) | MIT | Next.js 16 + Keystone.js. Siti di salone e barbiere completi, mobile, con prenotazione a passaggi e account. Da valutare come base del frontend pubblico. |
 
 Scartati: ilamy, FullCalendar, react-big-calendar, DayPilot (agenda); shadcn-admin,

@@ -38,7 +38,7 @@ export default async function PasswordDimenticataPage({ searchParams }: { search
         )}
 
         <p className='text-center text-xs text-muted'>
-          <a href='/accedi' className='underline hover:text-gold'>Torna al login</a>
+          <a href='/area-privata' className='underline hover:text-gold'>Torna al login</a>
         </p>
         <div className='sr-only'>
           <PasswordField id='forgot-decoy' name='decoy' required={false} />

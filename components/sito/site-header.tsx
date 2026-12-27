@@ -12,9 +12,9 @@ const links = [
   { href: '/contatti', label: 'Contatti' },
 ]
 
-type Props = { isLoggedIn: boolean; isStaff: boolean }
+type Props = { isLoggedIn: boolean; privateLabel?: string }
 
-export function SiteHeader({ isLoggedIn, isStaff }: Props) {
+export function SiteHeader({ isLoggedIn, privateLabel = 'Area privata' }: Props) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
@@ -35,24 +35,12 @@ export function SiteHeader({ isLoggedIn, isStaff }: Props) {
                 {link.label}
               </Link>
             ))}
-          {isLoggedIn ? (
-            <Link href='/area-clienti' className='nav-link text-gold'>
-              Area clienti
-            </Link>
-          ) : (
-            <Link href='/accedi' className='nav-link'>
-              Accedi
-            </Link>
-          )}
-          {isStaff ? (
-            <Link href='/agenda' className='btn-primary !px-5 !py-2'>
-              Staff
-            </Link>
-          ) : (
-            <Link href='/prenota' className='btn-primary !px-5 !py-2'>
-              Prenota
-            </Link>
-          )}
+          <Link href='/area-privata' className={isLoggedIn ? 'nav-link text-gold' : 'nav-link'}>
+            {privateLabel}
+          </Link>
+          <Link href='/prenota' className='btn-primary !px-5 !py-2'>
+            Prenota
+          </Link>
         </nav>
 
         <button
@@ -90,20 +78,12 @@ export function SiteHeader({ isLoggedIn, isStaff }: Props) {
                 {link.label}
               </Link>
             ))}
-            {isLoggedIn ? (
-              <Link href='/area-clienti' className='rounded-md px-2 py-3 text-sm uppercase tracking-[0.12em] text-gold'>
-                Area clienti
-              </Link>
-            ) : (
-              <Link href='/accedi' className='rounded-md px-2 py-3 text-sm uppercase tracking-[0.12em]'>
-                Accedi
-              </Link>
-            )}
-            {isStaff && (
-              <Link href='/agenda' className='rounded-md px-2 py-3 text-sm uppercase tracking-[0.12em]'>
-                Staff
-              </Link>
-            )}
+            <Link
+              href='/area-privata'
+              className={`rounded-md px-2 py-3 text-sm uppercase tracking-[0.12em] ${isLoggedIn ? 'text-gold' : ''}`}
+            >
+              {privateLabel}
+            </Link>
             <Link href='/prenota' className='btn-primary mt-3'>
               Prenota
             </Link>

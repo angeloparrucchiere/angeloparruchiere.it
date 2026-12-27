@@ -12,6 +12,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#0b0b0b' }
 
 export default async function AgendaLayout({ children }: { children: React.ReactNode }) {
-  const session = await requireStaffPage('/agenda')
+  const session = await requireStaffPage('/area-privata/salone')
   return <AgendaFrame name={session.profile.first_name || 'Angelo'}>{children}</AgendaFrame>
 }

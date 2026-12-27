@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function ProfiloPage() {
   const session = await getSessionUser().catch(() => null)
-  if (!session) redirect('/accedi?next=/area-clienti/profilo')
+  if (!session) redirect('/area-privata?next=/area-privata/cliente/profilo')
 
   return (
     <div className='container-site py-14'>
@@ -33,7 +33,7 @@ export default async function ProfiloPage() {
         />
 
         <div className='flex flex-wrap items-center justify-between gap-3 text-sm'>
-          <Link href='/password-dimenticata' className='text-muted underline hover:text-gold'>Cambia password</Link>
+          <Link href='/area-privata/password-dimenticata' className='text-muted underline hover:text-gold'>Cambia password</Link>
           <form action='/api/account/esci' method='post'>
             <button type='submit' className='text-muted underline hover:text-gold'>Esci dall&apos;account</button>
           </form>

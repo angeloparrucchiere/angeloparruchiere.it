@@ -39,7 +39,7 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
         </form>
 
         <p className='text-center text-xs text-muted'>
-          <a href='/password-dimenticata' className='underline hover:text-gold'>Richiedi un nuovo link</a>
+          <a href='/area-privata/password-dimenticata' className='underline hover:text-gold'>Richiedi un nuovo link</a>
         </p>
       </div>
     </div>

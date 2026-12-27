@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   const parsed = resetPasswordSchema.safeParse({ password, confirmPassword })
   if (!parsed.success) {
     return NextResponse.redirect(
-      site + '/reset-password?errore=' + encodeURIComponent(parsed.error.issues[0]?.message ?? 'Dati non validi'),
+      site + '/area-privata/reset-password?errore=' + encodeURIComponent(parsed.error.issues[0]?.message ?? 'Dati non validi'),
     )
   }
 
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   } = await supabase.auth.getSession()
   if (!session) {
     return NextResponse.redirect(
-      site + '/reset-password?errore=' + encodeURIComponent('Link scaduto. Richiedi una nuova email di recupero.'),
+      site + '/area-privata/reset-password?errore=' + encodeURIComponent('Link scaduto. Richiedi una nuova email di recupero.'),
     )
   }
 
@@ -31,10 +31,10 @@ export async function POST(request: Request) {
     const message = /same password/i.test(error.message)
       ? 'La nuova password deve essere diversa da quella attuale.'
       : 'Non riesco a salvare la password. Riprova.'
-    return NextResponse.redirect(site + '/reset-password?errore=' + encodeURIComponent(message))
+    return NextResponse.redirect(site + '/area-privata/reset-password?errore=' + encodeURIComponent(message))
   }
 
-  return NextResponse.redirect(site + '/area-clienti?messaggio=password-aggiornata')
+  return NextResponse.redirect(site + '/area-privata/cliente?messaggio=password-aggiornata')
 }
 
 export const dynamic = 'force-dynamic'

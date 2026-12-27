@@ -57,7 +57,7 @@ export default async function AgendaHomePage() {
       <section className='space-y-3'>
         <div className='flex items-baseline justify-between'>
           <h2 className='text-2xl'>Appuntamenti di oggi</h2>
-          <Link href='/agenda/calendario' className='text-xs uppercase tracking-[0.14em] text-gold-soft'>Calendario &rarr;</Link>
+          <Link href='/area-privata/salone/calendario' className='text-xs uppercase tracking-[0.14em] text-gold-soft'>Calendario &rarr;</Link>
         </div>
         <TodayList rows={agenda} />
       </section>

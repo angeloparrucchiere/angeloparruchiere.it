@@ -15,7 +15,7 @@ type Search = Promise<{ messaggio?: string }>
 export default async function AreaClientiPage({ searchParams }: { searchParams: Search }) {
   const params = await searchParams
   const session = await getSessionUser().catch(() => null)
-  if (!session) redirect('/accedi?next=/area-clienti')
+  if (!session) redirect('/area-privata?next=/area-privata/cliente')
 
   const appointments = await getMyAppointments(session.id).catch(() => [])
   const now = Date.now()
@@ -36,8 +36,8 @@ export default async function AreaClientiPage({ searchParams }: { searchParams: 
           </p>
         </div>
         <div className='flex flex-wrap gap-2'>
-          <Link href='/area-clienti/prenota' className='btn-primary'>Nuovo appuntamento</Link>
-          <Link href='/area-clienti/profilo' className='btn-ghost'>Profilo</Link>
+          <Link href='/area-privata/cliente/prenota' className='btn-primary'>Nuovo appuntamento</Link>
+          <Link href='/area-privata/cliente/profilo' className='btn-ghost'>Profilo</Link>
         </div>
       </div>
 
@@ -67,12 +67,12 @@ export default async function AreaClientiPage({ searchParams }: { searchParams: 
       <section className='mt-12 space-y-4'>
         <div className='flex items-baseline justify-between'>
           <h2 className='text-2xl'>Prossimi appuntamenti</h2>
-          <Link href='/area-clienti/prenotazioni' className='text-xs uppercase tracking-[0.14em] text-muted hover:text-gold'>Tutti</Link>
+          <Link href='/area-privata/cliente/prenotazioni' className='text-xs uppercase tracking-[0.14em] text-muted hover:text-gold'>Tutti</Link>
         </div>
         {upcoming.length === 0 ? (
           <div className='card space-y-3'>
             <p className='text-sm text-muted'>Non hai appuntamenti in programma. Ne vuoi uno?</p>
-            <Link href='/area-clienti/prenota' className='btn-secondary w-fit'>Prenota</Link>
+            <Link href='/area-privata/cliente/prenota' className='btn-secondary w-fit'>Prenota</Link>
           </div>
         ) : (
           <ul className='space-y-3'>
@@ -88,7 +88,7 @@ export default async function AreaClientiPage({ searchParams }: { searchParams: 
                   <span className={`status-pill border ${STATUS_CLASS[item.status] ?? ''}`}>
                     {STATUS_LABEL[item.status] ?? item.status}
                   </span>
-                  <Link href='/area-clienti/prenotazioni' className='text-xs uppercase tracking-[0.14em] hover:text-gold'>Gestisci</Link>
+                  <Link href='/area-privata/cliente/prenotazioni' className='text-xs uppercase tracking-[0.14em] hover:text-gold'>Gestisci</Link>
                 </div>
               </li>
             ))}

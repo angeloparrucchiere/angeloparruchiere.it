@@ -13,7 +13,7 @@ type Search = Promise<{ servizio?: string }>
 
 export default async function PrenotaPage({ searchParams }: { searchParams: Search }) {
   const session = await getSessionUser().catch(() => null)
-  if (session) redirect('/area-clienti/prenota')
+  if (session) redirect('/area-privata/cliente/prenota')
 
   const params = await searchParams
   const services = await getActiveServices().catch(() => [])

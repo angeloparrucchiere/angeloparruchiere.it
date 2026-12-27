@@ -14,7 +14,7 @@ type Search = Promise<{ id?: string }>
 
 export default async function ConfermaPage({ searchParams }: { searchParams: Search }) {
   const session = await getSessionUser().catch(() => null)
-  if (!session) redirect('/accedi')
+  if (!session) redirect('/area-privata')
 
   const params = await searchParams
   const appointment = params.id ? await getMyAppointment(params.id, session.id).catch(() => null) : null
@@ -42,8 +42,8 @@ export default async function ConfermaPage({ searchParams }: { searchParams: Sea
         )}
 
         <div className='flex flex-wrap justify-center gap-3'>
-          <Link href='/area-clienti/prenotazioni' className='btn-primary'>I miei appuntamenti</Link>
-          <Link href='/area-clienti' className='btn-ghost'>Area clienti</Link>
+          <Link href='/area-privata/cliente/prenotazioni' className='btn-primary'>I miei appuntamenti</Link>
+          <Link href='/area-privata/cliente' className='btn-ghost'>Area clienti</Link>
         </div>
       </div>
     </div>

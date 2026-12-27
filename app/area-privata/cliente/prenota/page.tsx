@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function PrenotaAreaPage() {
   const session = await getSessionUser().catch(() => null)
-  if (!session) redirect('/accedi?next=/area-clienti/prenota')
+  if (!session) redirect('/area-privata?next=/area-privata/cliente/prenota')
 
   const services = await getActiveServices().catch(() => [])
 

@@ -100,7 +100,7 @@ export function BookingWidget({ services, initialServiceId, mode, initialDate }:
       return
     }
     if (mode === 'guest') {
-      router.push(`/registrati?servizio=${serviceId}`)
+      router.push(`/area-privata/registrati?servizio=${serviceId}`)
       return
     }
 
@@ -116,7 +116,7 @@ export function BookingWidget({ services, initialServiceId, mode, initialDate }:
         setError(body.error ?? 'Richiesta non riuscita.')
         return
       }
-      router.push(`/area-clienti/prenota-confermata?id=${body.data.id}`)
+      router.push(`/area-privata/cliente/prenota-confermata?id=${body.data.id}`)
       router.refresh()
     } catch {
       setError('Connessione non disponibile. Riprova.')

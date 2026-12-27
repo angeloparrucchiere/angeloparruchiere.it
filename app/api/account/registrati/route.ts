@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     email: input.email,
     password: input.password,
     options: {
-      emailRedirectTo: `${baseUrl(request)}/api/auth/callback?next=/area-clienti`,
+      emailRedirectTo: `${baseUrl(request)}/api/auth/callback?next=/area-privata/cliente`,
       data: {
         first_name: input.firstName,
         last_name: input.lastName,
@@ -52,11 +52,11 @@ export async function POST(request: Request) {
   if (data.session) {
     const response = NextResponse.json({
       ok: true,
-      data: { redirectTo: '/area-clienti' },
+      data: { redirectTo: '/area-privata/cliente' },
     })
     setAuthCookies(response, data.session)
     return response
   }
 
-  return NextResponse.json({ ok: true, data: { redirectTo: '/accedi?registrato=1' } })
+  return NextResponse.json({ ok: true, data: { redirectTo: '/area-privata?registrato=1' } })
 }

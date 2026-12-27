@@ -60,7 +60,7 @@ export function RegisterForm({ serviceId }: Props) {
         setGeneral(body.error ?? 'Registrazione non riuscita.')
         return
       }
-      window.location.href = body.data.redirectTo ?? '/area-clienti'
+      window.location.href = body.data.redirectTo ?? '/area-privata/cliente'
     } catch {
       setGeneral('Connessione non disponibile. Riprova.')
     } finally {

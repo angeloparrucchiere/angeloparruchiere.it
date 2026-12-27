@@ -11,8 +11,8 @@ type StaffSession = {
 
 /**
  * Le API staff accettano due modi di accesso:
- * - la sessione nei cookie (login unico da /accedi, usata dall'agenda);
- * - un token Supabase in Authorization: Bearer (pannello /staff/prenotazioni).
+ * - la sessione nei cookie (login unico da /area-privata, usata dall'agenda);
+ * - un token Supabase in Authorization: Bearer (per chiamate esterne).
  * In entrambi i casi il ruolo si legge da profiles, mai dal browser.
  */
 export async function requireStaffSession(request: Request): Promise<StaffSession> {

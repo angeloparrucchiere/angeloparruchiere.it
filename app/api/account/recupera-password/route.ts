@@ -10,11 +10,11 @@ export async function POST(request: Request) {
   if (email) {
     const supabase = await createAuthClient()
     await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${site}/api/auth/callback?next=/reset-password`,
+      redirectTo: `${site}/api/auth/callback?next=/area-privata/reset-password`,
     })
   }
 
-  return NextResponse.redirect(site + '/password-dimenticata?inviata=1')
+  return NextResponse.redirect(site + '/area-privata/password-dimenticata?inviata=1')
 }
 
 export const dynamic = 'force-dynamic'

@@ -6,7 +6,7 @@ import { loginSchema } from '@/lib/validation/schemas'
 import { safeNext } from '@/lib/urls'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 
-const DEFAULT_NEXT = '/area-clienti'
+const DEFAULT_NEXT = '/area-privata/cliente'
 
 // 303: dopo un POST il browser apre la pagina con GET.
 function goTo(request: Request, path: string) {
@@ -16,7 +16,7 @@ function goTo(request: Request, path: string) {
 function backWithError(request: Request, message: string, next: string) {
   const params = new URLSearchParams({ errore: message })
   if (next !== DEFAULT_NEXT) params.set('next', next)
-  return goTo(request, `/accedi?${params}`)
+  return goTo(request, `/area-privata?${params}`)
 }
 
 export async function POST(request: Request) {
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
         .select('role')
         .eq('id', data.user.id)
         .maybeSingle<{ role: string }>()
-      if (profile?.role === 'staff' || profile?.role === 'admin') destination = '/agenda'
+      if (profile?.role === 'staff' || profile?.role === 'admin') destination = '/area-privata/salone'
     }
 
     const response = goTo(request, destination)

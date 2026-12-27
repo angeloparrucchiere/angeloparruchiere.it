@@ -60,8 +60,8 @@ export async function POST(request: Request) {
       }
     }
 
-    revalidatePath('/staff/prenotazioni')
-    revalidatePath('/agenda', 'layout')
+    revalidatePath('/area-privata/salone/prenotazioni')
+    revalidatePath('/area-privata/salone', 'layout')
     return ok({ status })
   } catch (error) {
     return staffAuthError(error) ?? fail('Operazione non riuscita.', 500)

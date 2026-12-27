@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     }
 
     await updateAvailability(parsed.data.staffId, parsed.data.weekday, parsed.data.windows)
-    revalidatePath('/staff/disponibilita')
+    revalidatePath('/area-privata/salone')
     return ok({ saved: true })
   } catch (error) {
     return staffAuthError(error) ?? fail('Salvataggio non riuscito.', 500)

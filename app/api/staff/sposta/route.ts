@@ -57,7 +57,7 @@ export async function POST(request: Request) {
       }).catch(() => null)
     }
 
-    revalidatePath('/agenda', 'layout')
+    revalidatePath('/area-privata/salone', 'layout')
     return ok({ moved: true })
   } catch (error) {
     return staffAuthError(error) ?? fail('Spostamento non riuscito.', 500)
