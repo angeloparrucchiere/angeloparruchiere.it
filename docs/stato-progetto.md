@@ -5,17 +5,16 @@ Ultimo aggiornamento: 2026-12-27.
 ## Online adesso (Vercel Hobby, privato)
 
 - Produzione: https://angeloparruchiereit.vercel.app (noindex, robots.txt `Disallow: /`).
-- Sito pubblico bilingue: home, servizi, apertura, contatti, prenota, privacy, cookie (it/en).
-- Due soli ingressi: il sito pubblico e /area-privata (login unico per clienti e salone).
-  Dentro: /area-privata/cliente e /area-privata/salone (oggi, calendario, prenotazioni).
-  I vecchi indirizzi (/accedi, /area-clienti, /agenda, /staff) rimandano ai nuovi. Vedi area-privata.md.
-- /anteprima: disegno della web app clienti con dati di prova, senza link dal sito; diventerà la
-  parte clienti vera al turno delle prenotazioni.
+- Due soli link (vedi area-privata.md):
+  1. Sito pubblico = web app clienti (/it): home, servizi, prenota, appuntamenti, account, più
+     apertura, contatti, privacy, cookie. Dati ancora di prova, salvati nel telefono.
+  2. Gestionale del titolare (/area-privata): oggi, calendario, prenotazioni, magazzino.
+- I vecchi indirizzi (/anteprima, /accedi, /area-clienti, /agenda, /staff) rimandano ai nuovi.
 - Logo "Sigillo" in tutto il sito, favicon e copertina social (brand/).
 
 ## Codice pronto ma non ancora acceso
 
-- Database Supabase: schema, RLS, seed e 19 API pronti. Il progetto Supabase è in pausa e le
+- Database Supabase: schema, RLS, seed, magazzino e 20 API pronti. Il progetto Supabase è in pausa e le
   chiavi anon e service_role non sono ancora in .env.local né su Vercel.
 - Email Resend: modelli e coda pronti, manca la chiave e il dominio verificato.
 - Keep-alive Supabase: workflow e Edge Function pronti, mancano i segreti su GitHub.
@@ -33,15 +32,16 @@ Ultimo aggiornamento: 2026-12-27.
 - Sito privato fino al lancio: interruttore `NEXT_PUBLIC_SITO_PUBBLICO` (lib/site.ts), più
   app/robots.ts e app/sitemap.ts.
 
-## Proposta: magazzino e listino prodotti
+## Magazzino e listino prodotti (fatto il 2026-12-27)
 
-Ricerca del 2026-12-27 (solo MIT/Apache, Next.js + Supabase). Proposta: prendere come base
+Costruito nel gestionale: /area-privata/salone/magazzino (dettagli in area-privata.md).
+Ricerca del 2026-12-27 (solo MIT/Apache, Next.js + Supabase). Scelta: prendere come base
 BoviliusMeidi/inventory-management (MIT, Next 16, Tailwind 4, @supabase/ssr) per schermate e
 logica (prodotti, soglia di riordino, fornitori, ordini), ma riscrivere lo schema come migrazione
 nostra con RLS e collegato a services: prodotti da vendita e da uso interno, movimenti di carico e
 scarico, consumo per servizio scalato quando l'appuntamento è completato. Scartati: invva (Material
 UI, schema non pubblicato), StockLite e stockpilot (nessun file LICENSE), salonflow (repository
-vuoto), InvenTree (MIT ma backend Django separato). In attesa della scelta del titolare.
+vuoto), InvenTree (MIT ma backend Django separato).
 
 ## Prossimi passi
 

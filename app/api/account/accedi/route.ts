@@ -6,7 +6,7 @@ import { loginSchema } from '@/lib/validation/schemas'
 import { safeNext } from '@/lib/urls'
 import { clientIp, rateLimit } from '@/lib/rate-limit'
 
-const DEFAULT_NEXT = '/area-privata/cliente'
+const DEFAULT_NEXT = '/area-privata/salone'
 
 // 303: dopo un POST il browser apre la pagina con GET.
 function goTo(request: Request, path: string) {
@@ -36,16 +36,14 @@ export async function POST(request: Request) {
     const { data, error } = await supabase.auth.signInWithPassword(parsed.data)
     if (error || !data.session) return backWithError(request, 'Email o password non corretti.', next)
 
-    // Il titolare e lo staff entrano direttamente nell'area privata.
-    let destination = next
-    if (next === DEFAULT_NEXT) {
-      const { data: profile } = await createAdminClient()
-        .from('profiles')
-        .select('role')
-        .eq('id', data.user.id)
-        .maybeSingle<{ role: string }>()
-      if (profile?.role === 'staff' || profile?.role === 'admin') destination = '/area-privata/salone'
-    }
+    // Il gestionale è solo per il salone: chi non è staff torna alla web app.
+    const { data: profile } = await createAdminClient()
+      .from('profiles')
+      .select('role')
+      .eq('id', data.user.id)
+      .maybeSingle<{ role: string }>()
+    const isStaff = profile?.role === 'staff' || profile?.role === 'admin'
+    const destination = isStaff ? next : '/'
 
     const response = goTo(request, destination)
     setAuthCookies(response, data.session)

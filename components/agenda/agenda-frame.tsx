@@ -7,6 +7,7 @@ const TABS = [
   { href: '/area-privata/salone', label: 'Oggi' },
   { href: '/area-privata/salone/calendario', label: 'Calendario' },
   { href: '/area-privata/salone/prenotazioni', label: 'Elenco' },
+  { href: '/area-privata/salone/magazzino', label: 'Magazzino' },
 ]
 
 export function AgendaFrame({ name, children }: { name: string; children: React.ReactNode }) {
@@ -30,15 +31,15 @@ export function AgendaFrame({ name, children }: { name: string; children: React.
             </form>
           </div>
         </div>
-        <nav className='mx-auto flex max-w-5xl gap-1 px-4 pb-2' aria-label='Area privata'>
+        <nav className='mx-auto flex max-w-5xl gap-1 overflow-x-auto px-3 pb-2' aria-label='Gestionale'>
           {TABS.map((tab) => {
-            const active = pathname.startsWith(tab.href)
+            const active = tab.href === '/area-privata/salone' ? pathname === tab.href : pathname.startsWith(tab.href)
             return (
               <Link
                 key={tab.href}
                 href={tab.href}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.14em] ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-xs uppercase tracking-[0.12em] ${
                   active ? 'bg-gold-soft text-ink' : 'text-paper/70'
                 }`}
               >

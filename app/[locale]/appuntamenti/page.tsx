@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { useState } from 'react'
 import {
   STATUS_STYLE,
@@ -12,7 +12,7 @@ import {
   timeLabel,
   todayKey,
   useDemo,
-} from '@/components/anteprima/demo-store'
+} from '@/components/webapp/demo-store'
 
 export default function AnteprimaAppuntamenti() {
   const { ready, user, appointments, cancel } = useDemo()
@@ -28,7 +28,7 @@ export default function AnteprimaAppuntamenti() {
         <h1 className='mt-2 text-4xl'>Le tue prenotazioni.</h1>
         <div className='card mt-8 space-y-4'>
           <p className='text-sm text-muted'>Accedi per vedere, spostare o annullare i tuoi appuntamenti.</p>
-          <Link href='/anteprima/account' className='btn-primary w-full'>Accedi o registrati</Link>
+          <Link href='/account' className='btn-primary w-full'>Accedi o registrati</Link>
         </div>
       </div>
     )
@@ -64,7 +64,7 @@ export default function AnteprimaAppuntamenti() {
           <p className='text-sm text-muted'>
             {tab === 'prossimi' ? 'Nessun appuntamento in programma.' : 'Ancora nessuna visita.'}
           </p>
-          <Link href='/anteprima/prenota' className='btn-primary'>Prenota</Link>
+          <Link href='/prenota' className='btn-primary'>Prenota</Link>
         </div>
       ) : (
         <ul className='mt-6 space-y-3'>
@@ -137,7 +137,7 @@ function AppointmentCard({
             </div>
           ) : (
             <div className='flex gap-2'>
-              <Link href={`/anteprima/prenota?servizio=${item.serviceId}`} className='btn-ghost flex-1 !py-2'>Sposta</Link>
+              <Link href={`/prenota?servizio=${item.serviceId}`} className='btn-ghost flex-1 !py-2'>Sposta</Link>
               <button type='button' className='btn-danger flex-1 !py-2' onClick={onAsk}>Annulla</button>
             </div>
           )}
@@ -145,7 +145,7 @@ function AppointmentCard({
       )}
       {!upcoming && item.status === 'completato' && (
         <div className='border-t border-line px-4 py-3'>
-          <Link href={`/anteprima/prenota?servizio=${item.serviceId}`} className='btn-ghost w-full !py-2'>Prenota di nuovo</Link>
+          <Link href={`/prenota?servizio=${item.serviceId}`} className='btn-ghost w-full !py-2'>Prenota di nuovo</Link>
         </div>
       )}
     </li>

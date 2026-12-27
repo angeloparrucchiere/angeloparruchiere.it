@@ -6,7 +6,7 @@ import { routing } from './next-intl.config'
 const i18nMiddleware = createMiddleware(routing)
 
 // Route fuori dal prefisso locale: non devono ricevere il redirect i18n.
-const NON_LOCALE_PREFIXES = ['/area-privata', '/anteprima', '/api']
+const NON_LOCALE_PREFIXES = ['/area-privata', '/api']
 
 function isNonLocalePath(pathname: string) {
   return NON_LOCALE_PREFIXES.some(

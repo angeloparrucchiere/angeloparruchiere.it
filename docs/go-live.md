@@ -14,10 +14,11 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 2. [ ] Dare le chiavi `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` dal computer, con
    la barra privata di AgentiisOS (Guardiano). Mai in chat. Vanno in `.env.local` e su Vercel
    (Production).
-3. [ ] Applicare lo schema: `supabase db push` (migrazione in supabase/migrations), poi il seed
+3. [ ] Applicare lo schema: `supabase db push` (2 migrazioni: schema iniziale e magazzino), poi il seed
    (supabase/seed/seed.sql). Il seed ha ancora due parrucchieri di prova (Dario, Giulia): ridurlo
    al solo titolare.
-4. [ ] Registrarsi su /area-privata/registrati e diventare admin con SQL nel pannello Supabase:
+4. [ ] Registrarsi dalla web app (/it/account, dopo il collegamento alle API) oppure creare l'utente
+   in Supabase > Authentication > Users, e diventare admin con SQL nel pannello Supabase:
    `update public.profiles set role = 'admin' where id = (select id from auth.users where email = '<tua email>');`
    Poi collegare il profilo alla riga staff: `update public.staff set profile_id = <id profilo> where ...`.
 5. [ ] Accedere da /area-privata: lo staff finisce da solo su /area-privata/salone.
@@ -36,7 +37,7 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
    Resend. Senza SMTP proprio Supabase manda solo 2 email l'ora e solo al team
    (https://supabase.com/docs/guides/deployment/going-into-prod).
 10. [ ] Supabase Auth > URL Configuration: Site URL `https://angeloparruchiere.it` e tra i Redirect
-    URL `https://angeloparruchiere.it/api/auth/callback` (anche con `?next=/area-privata/cliente` e
+    URL `https://angeloparruchiere.it/api/auth/callback` (anche con `?next=/it/account` e
     `?next=/area-privata/reset-password`) e l'indirizzo di prova
     `https://angeloparruchiereit.vercel.app/api/auth/callback`.
 
@@ -49,8 +50,8 @@ Oggi il sito è online su Vercel ma resta privato: noindex e robots.txt con
 
 ## E. Prodotto clienti
 
-14. [ ] Collegare /anteprima alle API vere e sostituire /prenota e /area-privata/cliente; poi
-    cancellare /anteprima.
+14. [ ] Collegare la web app (sito pubblico) alle API vere: account, prenota, appuntamenti.
+    Togliere il banner "Anteprima con dati di prova". Tradurre i testi della web app in inglese.
 15. [ ] Prenotazione inserita dal salone per un cliente al telefono: oggi `appointments.customer_id`
     è obbligatorio, quindi serve un cliente "senza account". Da progettare.
 16. [ ] Prova completa dal telefono con dati di test: registrazione, prenotazione, conferma, email.

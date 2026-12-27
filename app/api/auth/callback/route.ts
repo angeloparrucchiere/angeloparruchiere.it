@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const code = url.searchParams.get('code')
   const next = url.searchParams.get('next') ?? '/area-privata/reset-password'
   // Accetta anche il vecchio indirizzo, presente nelle email gia inviate.
-  const target = next.endsWith('/reset-password') ? '/area-privata/reset-password' : '/area-privata/cliente'
+  const target = next.endsWith('/reset-password') ? '/area-privata/reset-password' : '/it/account'
 
   if (!code) {
     return NextResponse.redirect(baseUrl(request) + withQuery('/area-privata', { errore: 'Link non valido o scaduto.' }))

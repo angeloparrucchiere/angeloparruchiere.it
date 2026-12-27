@@ -48,7 +48,7 @@ function layout(title: string, intro: string, rows: Array<[string, string]>, foo
           <tr><td style="height:18px;"></td></tr>
           <tr><td style="font-size:12px;line-height:1.6;color:#777;">${footer}</td></tr>
           <tr><td style="height:24px;"></td></tr>
-          <tr><td><a href="${SITE_URL}/area-privata/cliente" style="display:inline-block;background:${INK};color:${GOLD};text-decoration:none;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:600;">Vai alla tua area</a></td></tr>
+          <tr><td><a href="${SITE_URL}/it/appuntamenti" style="display:inline-block;background:${INK};color:${GOLD};text-decoration:none;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:600;">Vai alla tua area</a></td></tr>
         </table>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;"><tr><td style="padding:16px 8px;font-size:11px;color:#999;">${SALON.name} - angeloparruchiere.it</td></tr></table>
       </td></tr>
@@ -68,7 +68,7 @@ function textVersion(title: string, intro: string, rows: Array<[string, string]>
     '',
     footer,
     '',
-    `La tua area: ${SITE_URL}/area-privata/cliente`,
+    `La tua area: ${SITE_URL}/it/appuntamenti`,
   ].join('\n')
 }
 

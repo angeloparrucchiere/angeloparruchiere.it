@@ -7,16 +7,22 @@ const nextConfig: NextConfig = {
       'next-intl/config': './i18n/request.ts',
     },
   },
-  // Vecchi indirizzi: tutto l'accesso ora passa da /area-privata. La query (?next=) passa da sola.
+  // Vecchi indirizzi. Clienti: la web app del sito pubblico. Salone: il gestionale in /area-privata.
+  // La query (?next=) passa da sola.
   async redirects() {
     const to = (source: string, destination: string) => ({ source, destination, permanent: true })
     return [
+      to('/anteprima', '/it'),
+      to('/anteprima/:path*', '/it/:path*'),
       to('/accedi', '/area-privata'),
-      to('/registrati', '/area-privata/registrati'),
+      to('/registrati', '/it/account'),
+      to('/area-privata/registrati', '/it/account'),
       to('/password-dimenticata', '/area-privata/password-dimenticata'),
       to('/reset-password', '/area-privata/reset-password'),
-      to('/area-clienti', '/area-privata/cliente'),
-      to('/area-clienti/:path*', '/area-privata/cliente/:path*'),
+      to('/area-clienti', '/it/account'),
+      to('/area-clienti/:path*', '/it/appuntamenti'),
+      to('/area-privata/cliente', '/it/account'),
+      to('/area-privata/cliente/:path*', '/it/appuntamenti'),
       to('/agenda', '/area-privata/salone'),
       to('/agenda/home', '/area-privata/salone'),
       to('/agenda/calendario', '/area-privata/salone/calendario'),

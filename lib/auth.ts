@@ -54,6 +54,6 @@ export function displayName(profile: Pick<Profile, 'first_name' | 'last_name'>):
 export async function requireStaffPage(next: string): Promise<SessionUser> {
   const session = await getSessionUser().catch(() => null)
   if (!session) redirect(`/area-privata?next=${encodeURIComponent(next)}`)
-  if (!isStaffRole(session.profile.role)) redirect('/area-privata/cliente')
+  if (!isStaffRole(session.profile.role)) redirect('/')
   return session
 }

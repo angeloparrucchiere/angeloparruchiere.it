@@ -1,128 +1,115 @@
-import { useTranslations } from 'next-intl'
-import Link from 'next/link'
-import { HOME, SALON, WORKSHOP_INFO } from '@/lib/site'
-import { LaunchForm } from '@/components/sito/launch-form'
+'use client'
 
-export default function HomePage() {
-  const t = useTranslations('home')
-  const common = useTranslations('common')
-  const footer = useTranslations('footer')
+import { Link } from '@/i18n/navigation'
+import { SALON } from '@/lib/site'
+import {
+  SERVICES,
+  STATUS_STYLE,
+  STATUS_TEXT,
+  dayLabel,
+  durationLabel,
+  priceLabel,
+  serviceById,
+  timeLabel,
+  todayKey,
+  useDemo,
+} from '@/components/webapp/demo-store'
+
+const FEATURED = ['taglio-uomo', 'taglio-barba', 'balayage', 'piega']
+
+export default function AnteprimaHome() {
+  const { user, appointments } = useDemo()
+  const next = appointments
+    .filter((item) => item.date >= todayKey() && (item.status === 'richiesto' || item.status === 'confermato'))
+    .sort((a, b) => (a.date + a.startMinutes).localeCompare(b.date + b.startMinutes))[0]
+  const nextService = next ? serviceById(next.serviceId) : undefined
+
   return (
     <>
-      <section className='relative overflow-hidden bg-ink text-paper'>
-        <div className='container-site grid gap-12 py-20 md:grid-cols-[1.15fr_0.85fr] md:items-end md:py-28'>
-          <div className='space-y-7'>
-            <p className='eyebrow !text-gold-soft'>{HOME.hero.eyebrow}</p>
-            <h1 className='max-w-xl text-5xl leading-[1.05] tracking-tight sm:text-6xl md:text-7xl'>
-              {HOME.hero.title}
-            </h1>
-            <p className='max-w-lg text-base leading-relaxed text-paper/70'>{HOME.hero.subtitle}</p>
-            <div className='flex flex-wrap gap-3'>
-              <Link href='/prenota' className='btn-primary !bg-gold-soft !text-ink hover:!bg-white'>
-                {common('book')}
-              </Link>
-              <Link
-                href='/servizi'
-                className='btn-secondary border-paper/40 !text-paper hover:!bg-paper hover:!text-ink'
-              >
-                {common('discover')}
-              </Link>
-            </div>
-          </div>
-
-          <div className='relative hidden aspect-[4/5] w-full overflow-hidden rounded-t-full border border-paper/15 bg-gradient-to-b from-[#2a2620] via-[#171512] to-[#0b0b0b] md:block'>
-            <div className='absolute inset-x-0 top-16 text-center'>
-              <p className='font-display text-[7rem] leading-none text-gold/80'>A</p>
-            </div>
-            <div className='absolute inset-x-8 bottom-10 space-y-2 text-center'>
-              <p className='text-xs uppercase tracking-[0.3em] text-paper/50'>Estetica</p>
-              <p className='text-xs uppercase tracking-[0.3em] text-paper/50'>Precisione</p>
-              <p className='text-xs uppercase tracking-[0.3em] text-paper/50'>Cura</p>
-            </div>
-          </div>
+      <section className='bg-ink px-5 pb-12 pt-10 text-paper'>
+        <p className='eyebrow !text-gold-soft'>{user ? `Ciao, ${user.firstName}` : 'Salone di parrucchiere'}</p>
+        <h1 className='mt-4 text-5xl leading-[1.05]'>Taglio, colore, cura.</h1>
+        <p className='mt-4 max-w-sm text-sm leading-relaxed text-paper/70'>
+          Scegli il servizio, il giorno e l&apos;ora. La richiesta arriva subito al salone e ricevi la conferma.
+        </p>
+        <div className='mt-7 flex flex-wrap gap-3'>
+          <Link href='/prenota' className='btn-primary !bg-gold-soft !text-ink'>Prenota ora</Link>
+          <Link href='/servizi' className='btn-secondary border-paper/40 !text-paper'>Listino</Link>
         </div>
       </section>
 
-      <section className='border-b border-line'>
-        <div className='container-site grid grid-cols-2 gap-6 py-8 text-center md:grid-cols-4'>
-          <div>
-            <p className='font-display text-3xl'>{HOME.services.length + 1}</p>
-            <p className='text-xs uppercase tracking-[0.18em] text-muted'>Aree</p>
-          </div>
-          <div>
-            <p className='font-display text-3xl'>2</p>
-            <p className='text-xs uppercase tracking-[0.18em] text-muted'>Parrucchieri</p>
-          </div>
-          <div>
-            <p className='font-display text-3xl'>Lun - Sab</p>
-            <p className='text-xs uppercase tracking-[0.18em] text-muted'>Aperti</p>
-          </div>
-          <div>
-            <p className='font-display text-3xl'>Online</p>
-            <p className='text-xs uppercase tracking-[0.18em] text-muted'>Prenotazioni</p>
-          </div>
-        </div>
-      </section>
-
-      <section className='container-site py-20' id='servizi'>
-        <div className='flex flex-col gap-4 md:flex-row md:items-end md:justify-between'>
-          <div className='space-y-3'>
-            <p className='eyebrow'>Servizi</p>
-            <h2 className='text-4xl sm:text-5xl'>Tutto quello che ti serve, in un solo posto.</h2>
-          </div>
-          <Link href='/servizi' className='nav-link self-start md:self-auto'>
-            Listino completo
+      {next && nextService && (
+        <section className='px-5 pt-6'>
+          <Link href='/appuntamenti' className='card flex items-center justify-between gap-4 !p-4'>
+            <div>
+              <p className='eyebrow'>Prossimo appuntamento</p>
+              <p className='mt-1 font-display text-2xl'>{nextService.name}</p>
+              <p className='text-sm capitalize text-muted'>{dayLabel(next.date)} · {timeLabel(next.startMinutes)}</p>
+            </div>
+            <span className={`status-pill shrink-0 ${STATUS_STYLE[next.status]}`}>{STATUS_TEXT[next.status]}</span>
           </Link>
-        </div>
+        </section>
+      )}
 
-        <div className='mt-10 grid gap-5 md:grid-cols-3'>
-          {HOME.services.map((service, index) => (
-            <Link
-              key={service.title}
-              href={service.href}
-              className='card group flex flex-col justify-between gap-8 transition hover:border-gold'
-            >
-              <div className='space-y-3'>
-                <p className='text-xs uppercase tracking-[0.22em] text-gold'>0{index + 1}</p>
-                <h3 className='text-2xl'>{service.title}</h3>
-                <p className='text-sm leading-relaxed text-muted'>{service.text}</p>
+      <section className='px-5 pt-10'>
+        <div className='flex items-baseline justify-between'>
+          <h2 className='text-3xl'>I più richiesti</h2>
+          <Link href='/servizi' className='text-xs uppercase tracking-[0.14em] text-muted'>Tutti</Link>
+        </div>
+        <div className='-mx-5 mt-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2'>
+          {FEATURED.map((id, index) => {
+            const service = SERVICES.find((item) => item.id === id)!
+            return (
+              <Link
+                key={id}
+                href={`/prenota?servizio=${id}`}
+                className='card flex w-52 shrink-0 snap-start flex-col justify-between gap-6 !p-5'
+              >
+                <div className='space-y-2'>
+                  <p className='text-xs uppercase tracking-[0.22em] text-gold'>0{index + 1}</p>
+                  <p className='font-display text-2xl leading-tight'>{service.name}</p>
+                  <p className='text-xs leading-relaxed text-muted'>{service.description}</p>
+                </div>
+                <div className='flex items-baseline justify-between'>
+                  <span className='text-xs uppercase tracking-[0.12em] text-muted'>{durationLabel(service.minutes)}</span>
+                  <span className='font-display text-xl'>{priceLabel(service.priceCents)}</span>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className='mx-5 mt-10 rounded-2xl bg-white px-5 py-8'>
+        <p className='eyebrow'>Come funziona</p>
+        <ol className='mt-5 space-y-5'>
+          {[
+            ['Scegli il servizio', 'Vedi subito durata e prezzo.'],
+            ['Scegli giorno e ora', 'Il calendario mostra solo gli orari liberi.'],
+            ['Ricevi la conferma', 'Email e promemoria, senza telefonate.'],
+          ].map(([title, text], index) => (
+            <li key={title} className='flex gap-4'>
+              <span className='font-display text-3xl leading-none text-gold'>{index + 1}</span>
+              <div>
+                <p className='font-medium'>{title}</p>
+                <p className='text-sm text-muted'>{text}</p>
               </div>
-              <span className='text-xs uppercase tracking-[0.18em] text-muted group-hover:text-gold'>
-                Scopri &rarr;
-              </span>
-            </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section className='bg-white'>
-        <div className='container-site grid gap-10 py-20 md:grid-cols-3'>
-          {HOME.steps.map((step, index) => (
-            <div key={step.title} className='space-y-3'>
-              <p className='font-display text-4xl text-gold'>{index + 1}</p>
-              <h3 className='text-xl'>{step.title}</h3>
-              <p className='text-sm leading-relaxed text-muted'>{step.text}</p>
-            </div>
+      <section className='px-5 pt-10'>
+        <h2 className='text-3xl'>Orari</h2>
+        <ul className='mt-4 divide-y divide-line border-y border-line text-sm'>
+          {SALON.hours.map((item) => (
+            <li key={item.days} className='flex justify-between py-3'>
+              <span>{item.days}</span>
+              <span className={item.hours === 'Chiuso' ? 'text-muted' : 'font-medium'}>{item.hours}</span>
+            </li>
           ))}
-        </div>
-      </section>
-
-      <section id='apertura' className='border-y border-line bg-paper'>
-        <div className='container-site grid gap-10 py-20 md:grid-cols-[1fr_1fr] md:items-center'>
-          <div className='space-y-4'>
-            <p className='eyebrow'>{WORKSHOP_INFO.label}</p>
-            <h2 className='text-4xl sm:text-5xl'>{WORKSHOP_INFO.title}</h2>
-            <p className='max-w-md text-sm leading-relaxed text-muted'>{WORKSHOP_INFO.body}</p>
-          </div>
-          <div className='space-y-4'>
-            <LaunchForm />
-            <div className='grid grid-cols-2 gap-3 text-xs text-muted'>
-              {SALON.hours.slice(0, 4).map((item) => (
-                <p key={item.days}>{item.days}: {item.hours}</p>
-              ))}
-            </div>
-          </div>
-        </div>
+        </ul>
+        <p className='mt-4 text-xs text-muted'>{SALON.address.street}, {SALON.address.city}</p>
       </section>
     </>
   )

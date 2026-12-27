@@ -1,10 +1,9 @@
 'use client'
 
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { useDemo } from '@/components/anteprima/demo-store'
+import { useDemo } from '@/components/webapp/demo-store'
 
 export default function AnteprimaAccount() {
   const { ready, user, appointments, signIn, signOut, reset } = useDemo()
@@ -28,7 +27,7 @@ export default function AnteprimaAccount() {
       email: form.email.trim(),
     })
     const params = new URLSearchParams(window.location.search)
-    router.push(params.get('next') === 'prenota' ? '/anteprima/prenota' : '/anteprima')
+    router.push(params.get('next') === 'prenota' ? '/prenota' : '/')
   }
 
   if (user) {
@@ -63,7 +62,7 @@ export default function AnteprimaAccount() {
         </ul>
 
         <div className='mt-6 flex flex-col gap-3'>
-          <Link href='/anteprima/appuntamenti' className='btn-primary'>Le mie prenotazioni</Link>
+          <Link href='/appuntamenti' className='btn-primary'>Le mie prenotazioni</Link>
           <button type='button' className='btn-ghost' onClick={signOut}>Esci</button>
           <button type='button' className='text-xs text-muted underline' onClick={reset}>Cancella i dati di prova</button>
         </div>

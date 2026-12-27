@@ -1,72 +1,86 @@
-# Area privata: clienti e salone
+# Sito (web app) e gestionale del salone
 
 Ultimo aggiornamento: 2026-12-27. Da leggere con stato-progetto.md e go-live.md.
 
-## Due soli ingressi
+## Due soli link
 
-1. Sito pubblico: `/` (app/[locale], italiano e inglese).
-2. Area privata: `/area-privata`, unico ingresso per clienti e salone. Nel sito c'è un solo link,
-   "Area privata" / "Private area" (testo in messages/*.json, chiave `common.privateArea`).
+1. **Sito pubblico = web app clienti**: `/it` (e `/en`), in app/[locale].
+   Barra in basso: Home, Servizi, Prenota, Agenda (appuntamenti del cliente), Account.
+   In fondo a ogni pagina: Apertura, Contatti, Privacy, Cookie. L'area utenti dei clienti è qui
+   dentro (Account e Agenda), non altrove.
+2. **Gestionale del titolare**: `/area-privata`. Solo staff e admin. Agenda, calendario,
+   prenotazioni e magazzino.
 
-## Indirizzi
+## Web app (sito pubblico)
 
-| Indirizzo | Chi | Cosa | File |
-|---|---|---|---|
-| /area-privata | tutti | login; chi è già dentro va da solo alla sua parte | app/area-privata/(accesso)/page.tsx |
-| /area-privata/registrati | tutti | nuovo account cliente | (accesso)/registrati |
-| /area-privata/password-dimenticata | tutti | email di recupero | (accesso)/password-dimenticata |
-| /area-privata/reset-password | tutti | nuova password dal link email | (accesso)/reset-password |
-| /area-privata/cliente | cliente | home cliente, prenota, prenotazioni, profilo | app/area-privata/cliente |
-| /area-privata/salone | staff, admin | Oggi: da confermare, appuntamenti, incasso | app/area-privata/salone/page.tsx |
-| /area-privata/salone/calendario | staff, admin | Event Calendar: giorno, settimana, mese, lista, trascina per spostare | salone/calendario |
-| /area-privata/salone/prenotazioni | staff, admin | elenco per giorno con scelta della data | salone/prenotazioni |
+| Indirizzo | Cosa | File |
+|---|---|---|
+| /it | home: prenota, prossimo appuntamento, servizi più richiesti | app/[locale]/page.tsx |
+| /it/servizi | listino con filtro per categoria | app/[locale]/servizi/page.tsx |
+| /it/prenota | servizio, giorno (calendario stile someday), ora, dati, conferma | app/[locale]/prenota/page.tsx |
+| /it/appuntamenti | prossimi e storico, annulla, sposta, prenota di nuovo | app/[locale]/appuntamenti/page.tsx |
+| /it/account | registrati, accedi, profilo | app/[locale]/account/page.tsx |
+| /it/apertura, /it/contatti, /it/privacy, /it/cookie | pagine informative | app/[locale]/... |
 
-Dopo il login decide il ruolo in `profiles`: `cliente` va su /area-privata/cliente,
-`staff` o `admin` su /area-privata/salone. Con `?next=` si torna alla pagina chiesta.
+Cornice: components/webapp/app-shell.tsx. Link con la lingua: i18n/navigation.ts (next-intl).
+
+STATO: i dati della web app sono ancora DI PROVA, salvati nel telefono
+(components/webapp/demo-store.tsx, banner "Anteprima con dati di prova"). Va collegata alle API
+vere (/api/clienti/*, /api/account/*, /api/sito/slot) al turno delle prenotazioni. I vecchi
+componenti collegati al database (booking-widget, register-form, area-clienti) sono stati tolti:
+si recuperano dal commit 3571d99 se servono come riferimento.
+
+Lingua: i testi della web app sono in italiano anche su /en (da tradurre in messages/en.json).
+
+## Gestionale (/area-privata)
+
+| Indirizzo | Cosa | File |
+|---|---|---|
+| /area-privata | login del gestionale; chi è staff entra, gli altri tornano al sito | app/area-privata/(accesso)/page.tsx |
+| /area-privata/password-dimenticata, /reset-password | recupero password | (accesso)/... |
+| /area-privata/salone | Oggi: da confermare, appuntamenti, incasso | salone/page.tsx |
+| /area-privata/salone/calendario | Event Calendar: giorno, settimana, mese, lista, trascina per spostare | salone/calendario |
+| /area-privata/salone/prenotazioni | elenco per giorno | salone/prenotazioni |
+| /area-privata/salone/magazzino | prodotti, scorte basse, carico/venduto/usato/rettifica, nuovo prodotto | salone/magazzino |
+
+Sicurezza: `requireStaffPage()` (lib/auth.ts) nel layout del salone; API staff con
+`requireStaffSession` (lib/staff-session.ts), ruolo letto sempre da `profiles`. Tutto noindex,
+fuori dal redirect lingua (proxy.ts) e fuori dalla sitemap.
+
+## Magazzino
+
+- Migrazione: supabase/migrations/20261227120000_magazzino.sql. Tabelle `products`,
+  `stock_movements`, `service_products`; RLS solo staff.
+- Tipi di prodotto: "Uso salone" (colori, ossigeno, shampoo professionale) e "Da vendere".
+  Unità: pezzi, ml, g. Soglia di riordino: sotto la soglia il prodotto è "Da riordinare".
+- La giacenza si aggiorna da sola con un trigger a ogni movimento.
+- Consumo per servizio: in `service_products` si dice quanto prodotto usa un servizio
+  (es. Colore radice: 60 g di colore). Quando un appuntamento diventa "completato" il database
+  scala da solo quei prodotti (una sola volta per appuntamento).
+- Codice: lib/magazzino.ts (regole, con test in tests/magazzino.test.ts), lib/db/magazzino.ts,
+  POST /api/staff/magazzino, components/agenda/magazzino-view.tsx.
+- Origine: idea da BoviliusMeidi/inventory-management (MIT), schema e interfaccia riscritti.
+- Da fare: schermata per impostare il consumo per servizio (oggi si imposta dal seed o da SQL).
+
+## API del gestionale
+
+- POST /api/staff/appuntamenti: conferma, rifiuta, completa, annulla.
+- POST /api/staff/sposta: nuovo orario o durata; 409 se lo slot è occupato.
+- POST /api/staff/magazzino: crea, modifica, movimento.
 
 ## Vecchi indirizzi
 
-Redirect permanenti (308) in next.config.ts, la query `?next=` passa da sola:
-/accedi, /registrati, /password-dimenticata, /reset-password, /area-clienti/*, /agenda/*, /staff/*.
-Il callback email (/api/auth/callback) accetta anche il vecchio `next=/reset-password`.
-
-## Sicurezza
-
-- Tutto /area-privata è noindex, fuori dal redirect lingua (proxy.ts) e fuori dalla sitemap.
-- Salone: `requireStaffPage()` in lib/auth.ts, nel layout app/area-privata/salone/layout.tsx.
-- Cliente: ogni pagina controlla la sessione sul server.
-- API staff: `requireStaffSession` (lib/staff-session.ts) con cookie o header Bearer, ruolo letto
-  sempre dal database. Le route /api/* non cambiano indirizzo.
-
-## API usate dal salone
-
-- POST /api/staff/appuntamenti: conferma, rifiuta, completa, annulla.
-- POST /api/staff/sposta: nuovo orario o durata; 409 se lo slot è occupato; email al cliente se
-  cambia l'inizio.
-- Lettura in lib/db/staff.ts: `getAgenda`, `getPendingRequests`, `getAppointmentsBetween`.
-
-## /anteprima
-
-La web app clienti con dati di prova resta su /anteprima, senza link dal sito. Non è un terzo
-ingresso: è il disegno della parte clienti. Al turno delle prenotazioni si collega alle API vere e
-prende il posto di /area-privata/cliente e /prenota; poi /anteprima si cancella.
+Redirect permanenti in next.config.ts: /anteprima/* va alla web app; /area-clienti,
+/registrati e /area-privata/cliente vanno a /it/account o /it/appuntamenti; /accedi, /agenda/*,
+/staff/* vanno al gestionale.
 
 ## Stato reale
 
-Codice pronto e pubblicato. Il database non è ancora collegato (Supabase in pausa, chiavi non
-ancora su Vercel): oggi /area-privata mostra il login, che risponde "Accesso non disponibile".
-Passi in docs/go-live.md, sezione A. Prenotazione inserita dal salone per un cliente al telefono:
-non c'è ancora.
+Il database non è ancora collegato (Supabase in pausa, chiavi non ancora su Vercel): il login
+del gestionale risponde "Accesso non disponibile". Passi in docs/go-live.md, sezione A.
 
 ## Risposte del proprietario (raccolte il 2026-12-20)
 
 Chi può prenotare: CLIENTE e SALONE. Vista agenda: giorno + settimana/mese. Conferma online:
 AUTOMATICA. Durata e prezzo: VARIABILI. Orari: LIBERI. Annullamento: REGOLE SEMPLICI.
-Vista iniziale: GIORNO di oggi. Ruoli: TUTTI GESTISCONO TUTTO. Funzioni base: con ricerca
-cliente e filtri.
-
-## Da decidere più avanti
-
-- Pagamento online o acconto (entrerebbe Stripe).
-- Distinzione ruoli staff/titolare (per ora non richiesta).
-- Magazzino e listino prodotti: proposta in stato-progetto.md.
+Vista iniziale: GIORNO di oggi. Ruoli: TUTTI GESTISCONO TUTTO.

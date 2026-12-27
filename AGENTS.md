@@ -167,11 +167,10 @@ Aggiorna questa lista man mano. Fase 1: costruzione. Fase 2: manutenzione.
 - [ ] Implementare prenotazioni (dopo sito e area clienti)
 - [ ] Verificare tutto su mobile e con dati di test
 - [x] Logo e sistema di marchio (brand/, favicon, icone, copertina social)
-- [x] Anteprima web app clienti con dati di prova in /anteprima (noindex, niente Supabase):
-  struttura openfront-salon + calendario someday, stile del sito. Vedi docs/business.md
-- [ ] Collegare /anteprima alle API vere e sostituire /prenota e /area-privata/cliente (turno prenotazioni)
-- [x] Due ingressi: sito pubblico e /area-privata (login unico; dentro /area-privata/cliente e
-  /area-privata/salone; vecchi indirizzi con redirect 308 in next.config.ts)
+- [x] Web app clienti (struttura openfront-salon + calendario someday, stile del sito). Vedi docs/business.md
+- [x] Due link: sito pubblico = web app clienti (app/[locale], components/webapp) e gestionale del
+  titolare in /area-privata (solo staff). Vecchi indirizzi con redirect 308 in next.config.ts
+- [ ] Collegare la web app alle API vere (oggi dati di prova nel telefono) e tradurla in inglese
 - [x] Corretti cookie di login e logout
 - [x] Area salone protetta lato server (requireStaffPage): oggi, calendario, prenotazioni.
   Agenda con Event Calendar collegata alle API. Vedi docs/area-privata.md
@@ -180,7 +179,9 @@ Aggiorna questa lista man mano. Fase 1: costruzione. Fase 2: manutenzione.
 - [ ] Riattivare Supabase, mettere le chiavi su .env.local e Vercel, db push e seed, primo admin.
   Checklist completa del go-live: docs/go-live.md
 - [ ] Prenotazione inserita dal salone per clienti al telefono (customer_id oggi obbligatorio)
-- [ ] Magazzino e listino prodotti: proposta in docs/stato-progetto.md, da decidere
+- [x] Magazzino nel gestionale: prodotti, movimenti, scorte basse, consumo per servizio
+  (migrazione 20261227120000_magazzino.sql). Vedi docs/area-privata.md
+- [ ] Schermata per impostare il consumo di prodotti per ogni servizio
 
 ### Fase 2 - Manutenzione
 

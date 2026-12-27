@@ -39,3 +39,31 @@ from public.staff s
 cross join generate_series(1, 6) as d (weekday)
 cross join (values ('09:00'::time, '13:00'::time), ('14:00'::time, '19:00'::time)) as t (start_time, end_time)
 where s.display_name in ('Dario', 'Giulia');
+-- Magazzino: prodotti di prova (dati finti). La giacenza iniziale entra come carico.
+insert into public.products (name, brand, category, kind, unit, reorder_level, cost_cents, price_cents, supplier) values
+  ('Colore permanente 6.0', 'Prova Color', 'colore', 'salone', 'g', 300, 900, null, 'Fornitore di prova'),
+  ('Ossigeno 20 vol', 'Prova Color', 'colore', 'salone', 'ml', 1000, 700, null, 'Fornitore di prova'),
+  ('Shampoo professionale 1 L', 'Prova Care', 'lavaggio', 'salone', 'ml', 1000, 1200, null, 'Fornitore di prova'),
+  ('Maschera ristrutturante', 'Prova Care', 'trattamento', 'salone', 'ml', 250, 1500, null, 'Fornitore di prova'),
+  ('Olio da barba 30 ml', 'Prova Barber', 'barba', 'vendita', 'pz', 3, 800, 1800, 'Fornitore di prova'),
+  ('Cera opaca 100 ml', 'Prova Barber', 'styling', 'vendita', 'pz', 4, 700, 1600, 'Fornitore di prova'),
+  ('Shampoo rivendita 250 ml', 'Prova Care', 'lavaggio', 'vendita', 'pz', 5, 650, 1500, 'Fornitore di prova');
+
+insert into public.stock_movements (product_id, kind, quantity, note)
+select p.id, 'carico', q.quantity, 'Giacenza iniziale di prova'
+from public.products p
+join (values
+  ('Colore permanente 6.0', 1200), ('Ossigeno 20 vol', 3000), ('Shampoo professionale 1 L', 4000),
+  ('Maschera ristrutturante', 200), ('Olio da barba 30 ml', 6), ('Cera opaca 100 ml', 2),
+  ('Shampoo rivendita 250 ml', 10)
+) as q (name, quantity) on q.name = p.name;
+
+insert into public.service_products (service_id, product_id, quantity)
+select s.id, p.id, q.quantity
+from (values
+  ('Colore radice', 'Colore permanente 6.0', 60), ('Colore radice', 'Ossigeno 20 vol', 90),
+  ('Balayage', 'Ossigeno 20 vol', 120), ('Trattamento ristrutturante', 'Maschera ristrutturante', 30),
+  ('Taglio uomo', 'Shampoo professionale 1 L', 15), ('Taglio e barba', 'Shampoo professionale 1 L', 15)
+) as q (service, product, quantity)
+join public.services s on s.name = q.service
+join public.products p on p.name = q.product;

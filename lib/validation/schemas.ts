@@ -149,3 +149,41 @@ export const staffMoveSchema = z.object({
   startsAt: z.iso.datetime({ offset: true }),
   endsAt: z.iso.datetime({ offset: true }),
 })
+
+// Magazzino (gestionale del salone)
+const productFields = {
+  name: z.string().trim().min(2, 'Nome troppo corto').max(120),
+  brand: z.string().trim().max(80).default(''),
+  category: z.string().trim().max(40).default('altro'),
+  kind: z.enum(['vendita', 'salone']),
+  unit: z.enum(['pz', 'ml', 'g']),
+  reorderLevel: z.number().min(0).max(1_000_000),
+  costCents: z.number().int().min(0).max(10_000_000),
+  priceCents: z.number().int().min(0).max(10_000_000).nullable(),
+  supplier: z.string().trim().max(120).default(''),
+  barcode: z.string().trim().max(64).nullable().default(null),
+  notes: z.string().trim().max(500).default(''),
+}
+
+export const productCreateSchema = z.object({
+  action: z.literal('crea'),
+  ...productFields,
+  initialStock: z.number().min(0).max(1_000_000).default(0),
+})
+
+export const productUpdateSchema = z.object({
+  action: z.literal('modifica'),
+  id: z.uuid(),
+  ...productFields,
+  isActive: z.boolean().default(true),
+})
+
+export const stockMovementSchema = z.object({
+  action: z.literal('movimento'),
+  productId: z.uuid(),
+  kind: z.enum(['carico', 'vendita', 'consumo', 'rettifica']),
+  quantity: z.number().refine((value) => value !== 0, 'La quantità non può essere zero').refine((value) => Math.abs(value) <= 1_000_000),
+  note: z.string().trim().max(200).default(''),
+})
+
+export const magazzinoSchema = z.discriminatedUnion('action', [productCreateSchema, productUpdateSchema, stockMovementSchema])

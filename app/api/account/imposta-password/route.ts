@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     return NextResponse.redirect(site + '/area-privata/reset-password?errore=' + encodeURIComponent(message))
   }
 
-  return NextResponse.redirect(site + '/area-privata/cliente?messaggio=password-aggiornata')
+  return NextResponse.redirect(site + '/area-privata')
 }
 
 export const dynamic = 'force-dynamic'

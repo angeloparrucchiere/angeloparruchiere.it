@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/next-intl.config'
-import { PublicShell } from '@/components/sito/public-shell'
+import { AppShell } from '@/components/webapp/app-shell'
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +26,7 @@ export default async function SitoLayout({ children, params }: Props) {
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <PublicShell>{children}</PublicShell>
+      <AppShell>{children}</AppShell>
     </NextIntlClientProvider>
   )
 }
