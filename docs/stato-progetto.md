@@ -1,40 +1,42 @@
 ﻿# Stato del progetto: angeloparruchiere.it
 
-Ultimo aggiornamento: 2026-12-20.
+Ultimo aggiornamento: 2026-12-27.
 
-## Cosa è già stato costruito
+## Online adesso (Vercel Hobby, privato)
 
-- Sito vetrina Next.js funzionante in locale su http://localhost:3000.
-- Pagine pubbliche: home, servizi, contatti, prenota, apertura, privacy, cookie (italiano e inglese).
-- Pagine di accesso: accedi, registrati, area clienti, login staff, reset password, con link "Torna alla home".
-- Backend già progettato nel codice:
-  - Schema database Supabase (tabelle profiles, services, staff, availability, appointments, contacts, email_queue).
-  - Sicurezza di lettura e scrittura per riga (row-level security) attiva.
-  - 17 API interne predisposte per account, calendario, clienti, sito e staff.
-  - Invio email predisposto con Resend.
+- Produzione: https://angeloparruchiereit.vercel.app (noindex, robots.txt `Disallow: /`).
+- Sito pubblico bilingue: home, servizi, apertura, contatti, prenota, privacy, cookie (it/en).
+- /anteprima: web app clienti con dati di prova salvati nel telefono (nessun database).
+- Login unico /accedi, /registrati, /area-clienti, /password-dimenticata, /reset-password.
+- Area privata protetta: /agenda/home, /agenda/calendario, /staff/prenotazioni (vedi
+  area-privata.md).
+- Logo "Sigillo" in tutto il sito, favicon e copertina social (brand/).
 
-## Cosa NON è ancora collegato
+## Codice pronto ma non ancora acceso
 
-- Il database e l'accesso degli utenti NON sono attivi in locale: mancano le chiavi di configurazione.
-- Le email NON partono: manca la chiave di Resend.
-- Il dominio angeloparruchiere.it è acquistato su Netsons ma non è ancora collegato al sito.
-- Il banner privacy/cookie (Iubenda) non è ancora attivo.
+- Database Supabase: schema, RLS, seed e 19 API pronti. Il progetto Supabase è in pausa e le
+  chiavi anon e service_role non sono ancora in .env.local né su Vercel.
+- Email Resend: modelli e coda pronti, manca la chiave e il dominio verificato.
+- Keep-alive Supabase: workflow e Edge Function pronti, mancano i segreti su GitHub.
+- Dominio angeloparruchiere.it: comprato su Netsons, non ancora collegato a Vercel.
+- Iubenda: non ancora attivo.
 
-## Perché
+## Cosa è cambiato il 2026-12-27
 
-Le chiavi si tengono solo nel file .env.local, mai nel codice e mai in chat.
-Serviranno, dal computer di Angelo, tutte e tre:
-1. Chiave pubblica Supabase (per il browser).
-2. Chiave privata Supabase (solo per il server).
-3. Chiave Resend (solo per il server).
+- Corretti login e logout: prima i cookie di sessione non venivano salvati né cancellati.
+- Tolto il vecchio login staff separato; le pagine staff ora controllano chi entra sul server
+  (prima /staff/prenotazioni leggeva i dati senza controllo).
+- Agenda vera con Event Calendar (MIT) collegata alle API: conferma, rifiuta, completa, annulla,
+  sposta trascinando.
+- Corretti link verso pagine inesistenti (/staff/entra, /staff/disponibilita, /staff/attivita).
+- Sito privato fino al lancio: interruttore `NEXT_PUBLIC_SITO_PUBBLICO` (lib/site.ts), più
+  app/robots.ts e app/sitemap.ts.
 
-## Decisioni prese oggi
+## Prossimi passi
 
-- Il lavoro è diviso in DUE filoni separati: Sito pubblico e Area privata interna.
-- I due filoni non si lavorano mai insieme. Si lavora o all'uno o all'altro.
-- Esiste anche un terzo filone tecnico (dominio, database, email) che serve entrambi.
-- Prossimo lavoro: area privata (agenda e prenotazioni).
+La lista completa e in ordine è in docs/go-live.md. Il primo passo spetta al titolare:
+riattivare Supabase dalla dashboard e dare le chiavi dal computer con AgentiisOS.
 
 ## Regola per riprendere il lavoro
 
-Leggere sempre questo file, docs/area-privata.md e AGENTS.md prima di iniziare.
+Leggere sempre questo file, docs/area-privata.md, docs/go-live.md e AGENTS.md prima di iniziare.

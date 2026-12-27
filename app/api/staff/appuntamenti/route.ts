@@ -61,6 +61,7 @@ export async function POST(request: Request) {
     }
 
     revalidatePath('/staff/prenotazioni')
+    revalidatePath('/agenda', 'layout')
     return ok({ status })
   } catch (error) {
     return staffAuthError(error) ?? fail('Operazione non riuscita.', 500)

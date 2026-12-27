@@ -1,5 +1,6 @@
 import 'server-only'
 import { cache } from 'react'
+import { redirect } from 'next/navigation'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { getCurrentUser } from '@/lib/supabase/server'
 import type { Profile, UserRole } from '@/lib/db/types'
@@ -45,4 +46,14 @@ export function isStaffRole(role: UserRole): boolean {
 
 export function displayName(profile: Pick<Profile, 'first_name' | 'last_name'>): string {
   return `${profile.first_name} ${profile.last_name}`.trim()
+}
+/**
+ * Pagine dell'area privata: controllo sul server, prima di leggere dati.
+ * Senza sessione si va al login; un cliente torna alla sua area.
+ */
+export async function requireStaffPage(next: string): Promise<SessionUser> {
+  const session = await getSessionUser().catch(() => null)
+  if (!session) redirect(`/accedi?next=${encodeURIComponent(next)}`)
+  if (!isStaffRole(session.profile.role)) redirect('/area-clienti')
+  return session
 }

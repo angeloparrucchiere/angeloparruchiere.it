@@ -209,3 +209,55 @@
     margin-top: 0.75rem;
   }
 }
+/* Agenda privata: Event Calendar nello stile del sito, pensato per il telefono */
+.agenda-calendar .ec {
+  --ec-button-bg-color: #ffffff;
+  --ec-button-border-color: #e5e0d5;
+  --ec-button-text-color: #0b0b0b;
+  --ec-button-active-bg-color: #0b0b0b;
+  --ec-button-active-border-color: #0b0b0b;
+  --ec-button-active-text-color: #f7f5f0;
+  --ec-today-bg-color: #fbf7ec;
+  --ec-now-indicator-color: #a8852f;
+}
+
+.agenda-calendar .ec-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem 0;
+  margin-block-end: 0.75rem;
+}
+
+.agenda-calendar .ec-toolbar > :nth-child(2) {
+  order: -1;
+  width: 100%;
+  justify-content: center;
+}
+
+.agenda-calendar .ec-title {
+  font-family: var(--font-display, serif);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.agenda-calendar .ec-button {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+.agenda-calendar .ec-button-group .ec-button {
+  border-radius: 0;
+}
+
+.agenda-calendar .ec-button-group .ec-button:first-child {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+}
+
+.agenda-calendar .ec-button-group .ec-button:last-child {
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+}

@@ -1,12 +1,17 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { AgendaFrame } from '@/components/agenda/agenda-frame'
+import { requireStaffPage } from '@/lib/auth'
 
-// Area interna del salone: non deve comparire nei motori di ricerca.
-// Va protetta con login staff prima di collegarla ai dati veri (vedi docs/area-privata.md).
+// Area privata del titolare: mai indicizzata, aperta solo dopo il login
+// con un account che in profiles ha ruolo staff o admin.
 export const metadata: Metadata = {
   title: 'Agenda',
   robots: { index: false, follow: false },
 }
 
-export default function AgendaLayout({ children }: { children: React.ReactNode }) {
-  return children
+export const viewport: Viewport = { themeColor: '#0b0b0b' }
+
+export default async function AgendaLayout({ children }: { children: React.ReactNode }) {
+  const session = await requireStaffPage('/agenda')
+  return <AgendaFrame name={session.profile.first_name || 'Angelo'}>{children}</AgendaFrame>
 }

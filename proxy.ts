@@ -12,6 +12,7 @@ const NON_LOCALE_PREFIXES = [
   '/password-dimenticata',
   '/area-clienti',
   '/agenda',
+  '/anteprima',
   '/staff',
   '/reset-password',
   '/api',

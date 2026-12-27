@@ -1,0 +1,54 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+const TABS = [
+  { href: '/agenda/home', label: 'Oggi' },
+  { href: '/agenda/calendario', label: 'Calendario' },
+  { href: '/staff/prenotazioni', label: 'Elenco' },
+]
+
+export function AgendaFrame({ name, children }: { name: string; children: React.ReactNode }) {
+  const pathname = usePathname()
+
+  return (
+    <div className='min-h-screen bg-ink text-paper'>
+      <header className='sticky top-0 z-40 border-b border-paper/10 bg-ink/95 backdrop-blur'>
+        <div className='mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4'>
+          <Link href='/agenda/home' className='inline-flex shrink-0' aria-label='Agenda, oggi'>
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG vettoriale del marchio */}
+            <img src='/brand/orizzontale-negativo.svg' alt='Angelo Parrucchiere' width={130} height={33} className='h-7 w-auto' />
+          </Link>
+          <div className='flex items-center gap-3 text-xs'>
+            <span className='hidden text-paper/60 sm:inline'>Ciao, {name}</span>
+            <Link href='/' className='text-paper/60 underline-offset-4 hover:underline'>Sito</Link>
+            <form action='/api/account/esci' method='post'>
+              <button type='submit' className='rounded-full border border-paper/20 px-3 py-1.5 uppercase tracking-[0.12em] text-paper/80'>
+                Esci
+              </button>
+            </form>
+          </div>
+        </div>
+        <nav className='mx-auto flex max-w-5xl gap-1 px-4 pb-2' aria-label='Area privata'>
+          {TABS.map((tab) => {
+            const active = pathname.startsWith(tab.href)
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                aria-current={active ? 'page' : undefined}
+                className={`rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.14em] ${
+                  active ? 'bg-gold-soft text-ink' : 'text-paper/70'
+                }`}
+              >
+                {tab.label}
+              </Link>
+            )
+          })}
+        </nav>
+      </header>
+      <main className='mx-auto max-w-5xl'>{children}</main>
+    </div>
+  )
+}

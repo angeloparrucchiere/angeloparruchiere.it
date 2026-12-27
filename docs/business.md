@@ -61,5 +61,25 @@ Scartati: ilamy, FullCalendar, react-big-calendar, DayPilot (agenda); shadcn-adm
 TailAdmin, Atomic CRM, Ionic starter (pannello); openfront-barber, senza licenza
 (non si può copiare legalmente).
 
+### Parte pubblica clienti: scelta c (2026-12-27)
+
+Struttura e percorso presi da openfront-salon, calendario mensile preso da someday,
+tutto rifatto con lo stile del sito (nero, carta, oro, Cormorant + Inter, logo Sigillo).
+Niente Keystone: il database resta Supabase. Il parrucchiere lavora da solo, quindi
+il passaggio "scegli lo stylist" di openfront è tolto.
+
+Anteprima con dati di prova (salvati solo nel telefono, nessuna chiamata a Supabase):
+https://angeloparruchiereit.vercel.app/anteprima
+
+- Home: prossimo appuntamento, servizi più richiesti, come funziona, orari.
+- Servizi: listino con filtro per categoria.
+- Prenota: Servizio → Orario (calendario del mese, mattina/pomeriggio) → Dati → Conferma,
+  poi "Aggiungi al calendario" (.ics).
+- Agenda: prossimi e storico, annulla, sposta, prenota di nuovo.
+- Account: registrazione, accesso, profilo.
+
+Codice: app/anteprima e components/anteprima. Quando arriva il turno delle prenotazioni,
+queste schermate si collegano alle API esistenti (api/sito/slot, api/clienti/*).
+
 Prove online (non indicizzate): https://prove-agenda-salone.vercel.app
 Schermate: docs/schermate-agenda e docs/schermate-frontend.

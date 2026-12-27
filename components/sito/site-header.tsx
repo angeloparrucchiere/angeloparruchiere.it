@@ -45,7 +45,7 @@ export function SiteHeader({ isLoggedIn, isStaff }: Props) {
             </Link>
           )}
           {isStaff ? (
-            <Link href='/staff/prenotazioni' className='btn-primary !px-5 !py-2'>
+            <Link href='/agenda' className='btn-primary !px-5 !py-2'>
               Staff
             </Link>
           ) : (
@@ -100,7 +100,7 @@ export function SiteHeader({ isLoggedIn, isStaff }: Props) {
               </Link>
             )}
             {isStaff && (
-              <Link href='/staff/prenotazioni' className='rounded-md px-2 py-3 text-sm uppercase tracking-[0.12em]'>
+              <Link href='/agenda' className='rounded-md px-2 py-3 text-sm uppercase tracking-[0.12em]'>
                 Staff
               </Link>
             )}

@@ -7,8 +7,8 @@ import { createBrowserSupabase } from '@/lib/supabase/browser'
 
 const NAV = [
   { href: '/staff/prenotazioni', label: 'Prenotazioni' },
-  { href: '/staff/disponibilita', label: 'Disponibilita' },
-  { href: '/staff/attivita', label: 'Attivita' },
+  { href: '/agenda', label: 'Agenda' },
+  { href: '/agenda/calendario', label: 'Calendario' },
 ]
 
 export type StaffRow = {
@@ -45,14 +45,10 @@ export function StaffDashboard({ pending, agenda, initialDate }: Props) {
       .getSession()
       .then(({ data }) => {
         if (!data.session) {
-          window.location.replace('/staff/login')
+          window.location.replace('/accedi?next=/staff/prenotazioni')
           return
         }
-        const role = (data.session.user.app_metadata?.role as string | undefined) ?? 'cliente'
-        if (role !== 'staff' && role !== 'admin') {
-          window.location.replace('/staff/login?errore=not-staff')
-          return
-        }
+        // Il ruolo staff e gia verificato dal server prima di mostrare la pagina.
         setEmail(data.session.user.email ?? '')
         setState('ready')
       })
@@ -60,7 +56,7 @@ export function StaffDashboard({ pending, agenda, initialDate }: Props) {
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
       if (!next) {
-        window.location.replace('/staff/login')
+        window.location.replace('/accedi?next=/staff/prenotazioni')
         return
       }
       setState('ready')
@@ -71,7 +67,7 @@ export function StaffDashboard({ pending, agenda, initialDate }: Props) {
   async function signOut() {
     const supabase = createBrowserSupabase()
     await supabase.auth.signOut()
-    window.location.replace('/staff/login')
+    window.location.replace('/accedi?next=/staff/prenotazioni')
   }
 
   return (

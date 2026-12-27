@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Inter } from 'next/font/google'
 import './globals.css'
-import { SITE_URL } from '@/lib/site'
+import { SITE_IS_PUBLIC, SITE_URL } from '@/lib/site'
 import { getLocale } from 'next-intl/server'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   description:
     'Salone di parrucchiere per uomo e donna: taglio, barba, colore, piega e trattamenti. Prenotazioni online e area clienti.',
   applicationName: 'Angeloparruchiere',
-  robots: { index: true, follow: true },
+  // Prima del lancio il sito resta fuori dai motori di ricerca.
+  robots: SITE_IS_PUBLIC ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: 'website',
     locale: 'it_IT',

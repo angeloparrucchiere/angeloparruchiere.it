@@ -1,0 +1,6 @@
+prove-frontend
+node_modules
+.next
+*.tsbuildinfo
+supabase/.temp
+.env*

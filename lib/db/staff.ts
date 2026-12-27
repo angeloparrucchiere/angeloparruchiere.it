@@ -1,6 +1,7 @@
 import 'server-only'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { AppointmentStatus } from '@/lib/db/types'
+import { addDaysToKey, zonedTimeToUtc } from '@/lib/time-zone'
 
 const STATUS_LABEL: Record<string, string> = {
   richiesto: 'Richiesto',
@@ -12,6 +13,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 export type StaffAppointmentRow = {
   id: string
+  staff_id: string
   status: AppointmentStatus
   starts_at: string
   ends_at: string
@@ -27,15 +29,6 @@ export type StaffAppointmentRow = {
 
 type ProfileRow = { id: string; first_name: string; last_name: string; phone: string | null }
 type StaffRow = { id: string; display_name: string }
-
-function localDateKey(iso: string): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Rome',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date(iso))
-}
 
 async function attachCustomers(rows: Record<string, unknown>[]) {
   const admin = createAdminClient()
@@ -63,6 +56,7 @@ async function attachCustomers(rows: Record<string, unknown>[]) {
     const staff = row.staff as StaffRow | null
     return {
       id: row.id as string,
+      staff_id: row.staff_id as string,
       status: row.status as AppointmentStatus,
       starts_at: row.starts_at as string,
       ends_at: row.ends_at as string,
@@ -80,18 +74,21 @@ async function attachCustomers(rows: Record<string, unknown>[]) {
 
 /** Agenda per giorno (ora di Roma): oggi di default. */
 export async function getAgenda(dateKey: string): Promise<StaffAppointmentRow[]> {
+  return getAppointmentsBetween(dateKey, addDaysToKey(dateKey, 1))
+}
+
+/** Appuntamenti con inizio tra due giorni (ora di Roma), fine esclusa. */
+export async function getAppointmentsBetween(fromKey: string, toKey: string): Promise<StaffAppointmentRow[]> {
   const admin = createAdminClient()
-  const dayStart = new Date(`${dateKey}T00:00:00+01:00`)
   const { data, error } = await admin
     .from('appointments')
     .select('*, staff:staff(id, display_name)')
+    .gte('starts_at', zonedTimeToUtc(fromKey, 0).toISOString())
+    .lt('starts_at', zonedTimeToUtc(toKey, 0).toISOString())
     .order('starts_at')
-    .limit(500)
+    .limit(1000)
   if (error) throw error
-
-  const rows = (data ?? []).filter((row) => localDateKey(row.starts_at) === dateKey)
-  void dayStart
-  return attachCustomers(rows)
+  return attachCustomers(data ?? [])
 }
 
 export async function getPendingRequests(limit = 40): Promise<StaffAppointmentRow[]> {

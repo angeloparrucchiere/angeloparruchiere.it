@@ -5,6 +5,10 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://angeloparruchiere.it'
 
+// Diventa true il giorno del lancio (variabile su Vercel): da quel momento
+// il sito si può indicizzare. Fino ad allora resta privato per i motori di ricerca.
+export const SITE_IS_PUBLIC = process.env.NEXT_PUBLIC_SITO_PUBBLICO === 'true'
+
 export const SALON = {
   name: 'Angeloparruchiere',
   tagline: 'Salone di parrucchiere',

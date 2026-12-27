@@ -144,3 +144,8 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return result
 }
+export const staffMoveSchema = z.object({
+  appointmentId: z.uuid(),
+  startsAt: z.iso.datetime({ offset: true }),
+  endsAt: z.iso.datetime({ offset: true }),
+})

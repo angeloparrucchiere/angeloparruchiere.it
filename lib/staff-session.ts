@@ -1,25 +1,29 @@
 import 'server-only'
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { getSessionUser, isStaffRole } from '@/lib/auth'
 import type { Profile } from '@/lib/db/types'
-
-export const STAFF_COOKIE = 'ap_staff_ok'
-const STAFF_TTL_SECONDS = 60 * 60 * 12
 
 type StaffSession = {
   email: string
   profile: Profile
-  authorization: string
 }
 
 /**
- * Il pannello staff non usa i cookie dell'area clienti: usa un token Supabase
- * conservato solo in memoria del browser e inviato a ogni richiesta come
- * Authorization: Bearer. Qui lo verifichiamo e controlliamo il profilo.
+ * Le API staff accettano due modi di accesso:
+ * - la sessione nei cookie (login unico da /accedi, usata dall'agenda);
+ * - un token Supabase in Authorization: Bearer (pannello /staff/prenotazioni).
+ * In entrambi i casi il ruolo si legge da profiles, mai dal browser.
  */
 export async function requireStaffSession(request: Request): Promise<StaffSession> {
   const authorization = request.headers.get('authorization') ?? ''
-  if (!authorization.startsWith('Bearer ')) throw new Error('STAFF_UNAUTHENTICATED')
+
+  if (!authorization.startsWith('Bearer ')) {
+    const session = await getSessionUser().catch(() => null)
+    if (!session) throw new Error('STAFF_UNAUTHENTICATED')
+    if (!isStaffRole(session.profile.role)) throw new Error('STAFF_FORBIDDEN')
+    return { email: session.email, profile: session.profile }
+  }
 
   const admin = createAdminClient()
   const { data, error } = await admin.auth.getUser(authorization.slice(7))
@@ -31,23 +35,18 @@ export async function requireStaffSession(request: Request): Promise<StaffSessio
     .eq('id', data.user.id)
     .maybeSingle<Profile>()
   if (profileError) throw profileError
-  if (!profile || (profile.role !== 'staff' && profile.role !== 'admin')) {
-    throw new Error('STAFF_FORBIDDEN')
-  }
+  if (!profile || !isStaffRole(profile.role)) throw new Error('STAFF_FORBIDDEN')
 
-  return { email: data.user.email ?? '', profile, authorization }
+  return { email: data.user.email ?? '', profile }
 }
 
 export function staffAuthError(error: unknown) {
   const message = error instanceof Error ? error.message : ''
   if (message === 'STAFF_UNAUTHENTICATED') {
-    return NextResponse.json({ ok: false, error: 'Sessione staff scaduta. Accedi di nuovo.' }, { status: 401 })
+    return NextResponse.json({ ok: false, error: 'Sessione scaduta. Accedi di nuovo.' }, { status: 401 })
   }
   if (message === 'STAFF_FORBIDDEN') {
-    return NextResponse.json({ ok: false, error: 'Non hai i permessi staff.' }, { status: 403 })
+    return NextResponse.json({ ok: false, error: 'Non hai i permessi per l’area privata.' }, { status: 403 })
   }
   return null
 }
-
-export const STAFF_MODE_COOKIE = STAFF_COOKIE
-export const STAFF_MODE_MAX_AGE = STAFF_TTL_SECONDS

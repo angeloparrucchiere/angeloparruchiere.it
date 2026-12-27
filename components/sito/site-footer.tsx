@@ -32,7 +32,7 @@ export function SiteFooter() {
             <li><a href={`mailto:${SALON.email}`} className='hover:text-gold'>{SALON.email}</a></li>
             <li><Link href='/privacy' className='hover:text-gold'>Privacy policy</Link></li>
             <li><Link href='/cookie' className='hover:text-gold'>Cookie policy</Link></li>
-            <li><Link href='/staff/login' className='hover:text-gold'>Area staff</Link></li>
+            <li><Link href='/accedi?next=/agenda' className='hover:text-gold'>Area riservata</Link></li>
           </ul>
         </div>
       </div>

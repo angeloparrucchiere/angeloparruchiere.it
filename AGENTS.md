@@ -48,6 +48,8 @@ crescono nella stessa piattaforma. Tutto in italiano per l'utente finale.
   lingua): pagine in app/[locale], testi in messages/it.json e messages/en.json.
   Area clienti, staff e agenda restano solo in italiano, fuori dal prefisso lingua.
 - Supabase per database Postgres, autenticazione, storage e row-level security
+- Event Calendar (@event-calendar/core + react, MIT) per il calendario dell'agenda privata
+  (/agenda/calendario): giorno, settimana, mese, lista, trascina per spostare.
 - Resend per le email transazionali (conferme, reminder, recupero password)
 - Vercel per hosting e deploy continui da GitHub
 - GitHub per codice, pull request e automazioni (Actions)
@@ -57,6 +59,18 @@ crescono nella stessa piattaforma. Tutto in italiano per l'utente finale.
   Osano free) se Iubenda free non bastasse per il banner
 
 Nessun backend separato: le API vivono nelle route di Next.js.
+
+## Marchio e logo
+
+- Logo scelto: concept "Sigillo". Cartella dedicata: brand/ (guida in brand/README.md).
+- Tutti i file del logo (SVG, PNG, favicon, icone, copertine social) si generano
+  con `pnpm logo` da brand/sorgenti/genera-logo.ts. Non modificare a mano i file
+  esportati: cambia lo script e rigenera.
+- Lo script copia da solo le icone in app/ (favicon.ico, icon.svg, apple-icon.png,
+  opengraph-image.png) e gli SVG in public/brand/.
+- Dipendenze di sviluppo usate solo da questo script: opentype.js (font in
+  tracciati) e @resvg/resvg-js (SVG in PNG). Font OFL in brand/sorgenti/font.
+- Il progetto usa pnpm: non installare pacchetti con npm.
 
 ## Servizi esterni e costi
 
@@ -152,6 +166,18 @@ Aggiorna questa lista man mano. Fase 1: costruzione. Fase 2: manutenzione.
 - [ ] Costruire form contatti con invio email
 - [ ] Implementare prenotazioni (dopo sito e area clienti)
 - [ ] Verificare tutto su mobile e con dati di test
+- [x] Logo e sistema di marchio (brand/, favicon, icone, copertina social)
+- [x] Anteprima web app clienti con dati di prova in /anteprima (noindex, niente Supabase):
+  struttura openfront-salon + calendario someday, stile del sito. Vedi docs/business.md
+- [ ] Collegare /anteprima alle API vere e sostituire /prenota e /area-clienti (turno prenotazioni)
+- [x] Login unico /accedi per clienti e staff; corretti cookie di login e logout
+- [x] Area privata protetta lato server (requireStaffPage): /agenda/home, /agenda/calendario,
+  /staff/prenotazioni. Agenda con Event Calendar collegata alle API. Vedi docs/area-privata.md
+- [x] Sito privato fino al lancio: noindex e robots Disallow finché NEXT_PUBLIC_SITO_PUBBLICO
+  non vale true (lib/site.ts, app/robots.ts, app/sitemap.ts)
+- [ ] Riattivare Supabase, mettere le chiavi su .env.local e Vercel, db push e seed, primo admin.
+  Checklist completa del go-live: docs/go-live.md
+- [ ] Prenotazione inserita dal salone per clienti al telefono (customer_id oggi obbligatorio)
 
 ### Fase 2 - Manutenzione
 

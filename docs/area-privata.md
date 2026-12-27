@@ -1,62 +1,60 @@
-# Area privata interna: agenda e prenotazioni
+# Area privata: agenda e prenotazioni
 
-Filone separato dal sito pubblico. Da leggere insieme a stato-progetto.md.
+Ultimo aggiornamento: 2026-12-27. Da leggere con stato-progetto.md e go-live.md.
 
-## Scopo
+## Accesso
 
-Aiutare il salone a gestire l'agenda e le prenotazioni dei clienti.
+- Un solo login per tutti: /accedi. Dopo l'accesso, chi ha ruolo `staff` o `admin` in
+  `profiles` finisce su /agenda/home; i clienti su /area-clienti.
+- Il vecchio login staff è stato tolto: /staff porta a /agenda, /staff/login a
+  /accedi?next=/agenda.
+- Protezione lato server: `requireStaffPage()` in lib/auth.ts (usato da app/agenda/layout.tsx e
+  app/staff/prenotazioni/page.tsx). Chi non è loggato va su /accedi, chi non è staff su
+  /area-clienti.
+- Le API staff (`requireStaffSession` in lib/staff-session.ts) accettano il cookie di sessione
+  oppure un header Bearer; verificano sempre il ruolo nel database.
+- Tutte le pagine dell'area privata sono noindex ed escluse dal redirect lingua (proxy.ts).
 
-## Anteprima frontend gia disponibile
+## Pagine
 
-Pagina locale: http://localhost:3000/agenda (porta a /agenda/home)
+| Pagina | Cosa fa | File |
+|---|---|---|
+| /agenda/home | Oggi: riquadri Oggi, Da confermare, Incasso; conferma/rifiuta; elenco del giorno | app/agenda/home/page.tsx |
+| /agenda/calendario | Event Calendar: giorno, settimana, mese, lista; trascina per spostare, allunga per cambiare durata | app/agenda/calendario/page.tsx, components/agenda/agenda-calendario.tsx |
+| /staff/prenotazioni | Elenco completo con filtri | app/staff/prenotazioni/page.tsx, components/staff/staff-dashboard.tsx |
 
-Implementata con dati dimostrativi, pronta per essere cablata al backend:
-- Dashboard: app/agenda/home/page.tsx
-- Calendario: app/agenda/calendario/page.tsx, componente components/agenda/agenda-calendario.tsx
-- Componente agenda-interna.tsx: versione precedente, al momento non usata da nessuna pagina
+Toccando un appuntamento si apre una scheda dal basso (components/agenda/appointment-sheet.tsx)
+con stato, prezzo, note e i pulsanti Chiama, WhatsApp, email, Conferma, Rifiuta, Completato e
+Annulla.
 
-ATTENZIONE: /agenda non è ancora protetta da login (è solo esclusa dai motori
-di ricerca). Va protetta con l'accesso staff PRIMA di collegarla ai dati veri.
+Colori degli stati (lib/agenda-format.ts): da confermare oro, confermato verde, completato grigio,
+annullato o rifiutato rosso (nascosti, si mostrano con "Mostra annullati").
 
-Funzioni presenti nell'anteprima:
-- Vista iniziale di oggi, con menu per settimana e mese (collegati per ora).
-- Ricerca cliente e servizio.
-- Filtri per staff e stato.
-- Timeline oraria e elenco appuntamenti.
-- Pulsanti Sposta e Annulla (da cablare al backend in futuro).
-- Link per tornare al sito pubblico.
+## API usate dall'agenda
 
-Nota: i dati sono demo e non toccano il database. La route è esclusa
-dal redirect lingua in proxy.ts (voce '/agenda').
+- POST /api/staff/appuntamenti: cambio di stato (conferma, rifiuta, completa, annulla).
+- POST /api/staff/sposta: nuovo orario o durata. Se lo slot è occupato risponde 409 e il
+  calendario rimette l'appuntamento dov'era. Se cambia l'inizio, al cliente parte l'email di
+  spostamento.
+- Dati letti in lib/db/staff.ts: `getAgenda(giorno)`, `getPendingRequests()`,
+  `getAppointmentsBetween(da, a)` (il calendario carica da 1 mese indietro a 3 mesi avanti).
 
-## Cosa si costruisce nel filone
+## Stato reale
 
-- Vista iniziale: GIORNO di oggi, con passaggio a settimana e mese.
-- Ruoli: TUTTI GESTISCONO TUTTO, nessuna distinzione (per ora).
-- Funzioni base: vede, crea, sposta e annulla; ricerca cliente; filtri staff/stato.
-- Prenotazione dal cliente tramite il sito.
-- Conferma automatica con blocco slot e email.
-- Promemoria automatici.
+- Codice pronto e pubblicato. Il database però non è ancora collegato: Supabase è in pausa e
+  le chiavi non sono ancora su Vercel. Finché non lo sono, /agenda porta al login e il login
+  risponde "Accesso non disponibile". I passi sono in docs/go-live.md, sezione A.
+- Prenotazione inserita dal salone per un cliente al telefono: non c'è ancora (vedi go-live.md
+  punto 15).
 
 ## Risposte del proprietario (raccolte il 2026-12-20)
 
-Chi puo prenotare: CLIENTE e SALONE.
-Vista agenda: PIU SETTIMANE (giorno + settimana/mese).
-Conferma prenotazione online: AUTOMATICA.
-Durata e prezzo dei servizi: VARIABILI.
-Orari dell'agenda: ORARI LIBERI.
-Annullamento o riprogrammazione: REGOLE SEMPLICI.
-Vista iniziale agenda interna: GIORNO di oggi.
-Ruoli agenda interna: TUTTI GESTISCONO TUTTO.
-Funzioni base agenda interna: CON RICERCA CLIENTE E FILTRI.
+Chi può prenotare: CLIENTE e SALONE. Vista agenda: giorno + settimana/mese. Conferma online:
+AUTOMATICA. Durata e prezzo: VARIABILI. Orari: LIBERI. Annullamento: REGOLE SEMPLICI.
+Vista iniziale: GIORNO di oggi. Ruoli: TUTTI GESTISCONO TUTTO. Funzioni base: con ricerca
+cliente e filtri.
 
-## Cosa e gia pronto dietro le quinte
+## Da decidere più avanti
 
-- Tabelle database gia progettate: staff, servizi, disponibilita, appuntamenti.
-- API di base gia predisposte.
-
-## Da decidere piu avanti
-
-- Come gestire gli orari liberi con durate variabili.
-- Pagamento online o acconto (in tal caso entrerebbe Stripe).
+- Pagamento online o acconto (entrerebbe Stripe).
 - Distinzione ruoli staff/titolare (per ora non richiesta).
